@@ -384,7 +384,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "openxr"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "ash",
  "ctrlc",
@@ -396,7 +396,7 @@ dependencies = [
 
 [[package]]
 name = "openxr-sys"
-version = "0.14.0"
+version = "0.15.0"
 dependencies = [
  "cmake",
  "libc",
