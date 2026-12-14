@@ -24473,6 +24473,9 @@ pub const ULTRALEAP_HAND_TRACKING_FOREARM_EXTENSION_NAME: &[u8] =
     b"XR_ULTRALEAP_hand_tracking_forearm\0";
 pub const VALVE_analog_threshold_SPEC_VERSION: u32 = 2u32;
 pub const VALVE_ANALOG_THRESHOLD_EXTENSION_NAME: &[u8] = b"XR_VALVE_analog_threshold\0";
+pub const VALVE_frame_controller_interaction_SPEC_VERSION: u32 = 1u32;
+pub const VALVE_FRAME_CONTROLLER_INTERACTION_EXTENSION_NAME: &[u8] =
+    b"XR_VALVE_frame_controller_interaction\0";
 pub const VARJO_quad_views_SPEC_VERSION: u32 = 2u32;
 pub const VARJO_QUAD_VIEWS_EXTENSION_NAME: &[u8] = b"XR_VARJO_quad_views\0";
 pub const VARJO_foveated_rendering_SPEC_VERSION: u32 = 3u32;

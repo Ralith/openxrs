@@ -34,6 +34,7 @@ fn main() {
 
     let mut parser = Parser::new(source);
     parser.parse();
+    parser.add_valve_frame_controller_interaction();
     let mut sys_out = File::create(manifest_dir.join("../sys/src/generated.rs")).unwrap();
     let mut hl_out = File::create(manifest_dir.join("../openxr/src/generated.rs")).unwrap();
     write!(sys_out, "{}", parser.generate_sys()).unwrap();
@@ -90,6 +91,26 @@ impl Parser {
             api_version: None,
             base_headers: IndexMap::new(),
         }
+    }
+
+    /// Add `XR_VALVE_frame_controller_interaction`, which SteamVR advertises but the
+    /// registry does not define. The extension has no commands or types; its spec
+    /// version is not published, so it is given version 1.
+    fn add_valve_frame_controller_interaction(&mut self) {
+        const NAME: &str = "XR_VALVE_frame_controller_interaction";
+        let tag = self
+            .extensions
+            .get_mut("VALVE")
+            .expect("registry has no VALVE tag");
+        assert!(
+            !tag.extensions.iter().any(|ext| &*ext.name == NAME),
+            "the registry now defines {NAME}; remove add_valve_frame_controller_interaction"
+        );
+        tag.extensions.push(Extension {
+            name: NAME.into(),
+            version: 1,
+            commands: Vec::new(),
+        });
     }
 
     fn parse(&mut self) {
@@ -1364,7 +1385,6 @@ impl Parser {
         let mut ext_set_inits = Vec::new();
         let mut ext_diff_fields = Vec::new();
         let mut ext_intersection_fields = Vec::new();
-        const FRAME_CONTROLLER_EXTENSION: &str = "XR_VALVE_frame_controller_interaction";
         for (tag_name, tag) in &self.extensions {
             for ext in &tag.extensions {
                 if self.disabled_exts.contains(&ext.name) {
@@ -1466,40 +1486,6 @@ impl Parser {
                 });
                 ext_intersection_fields.push(quote! {
                     #conds
-                    #field_ident: self.#field_ident && other.#field_ident,
-                });
-            }
-
-            // SteamVR advertises this name-only vendor extension, but it is not in the
-            // Khronos registry. Stop generating the manual entry if the registry adds it.
-            if tag_name == "VALVE"
-                && !tag
-                    .extensions
-                    .iter()
-                    .any(|ext| ext.name.as_ref() == FRAME_CONTROLLER_EXTENSION)
-            {
-                let field_ident = Ident::new(
-                    &FRAME_CONTROLLER_EXTENSION[3..].to_snake_case(),
-                    Span::call_site(),
-                );
-                let name = LitByteStr::new(
-                    format!("{FRAME_CONTROLLER_EXTENSION}\0").as_bytes(),
-                    Span::call_site(),
-                );
-                ext_set_names.push(quote! {
-                    { if self.#field_ident { out.push(#name); } }
-                });
-                ext_set_inits.push(quote! {
-                    name if name == #name => { out.#field_ident = true; }
-                });
-                ext_set_fields.push(quote! {
-                    /// A SteamVR extension for the Steam Frame controller interaction profile.
-                    pub #field_ident: bool,
-                });
-                ext_diff_fields.push(quote! {
-                    #field_ident: self.#field_ident && !other.#field_ident,
-                });
-                ext_intersection_fields.push(quote! {
                     #field_ident: self.#field_ident && other.#field_ident,
                 });
             }

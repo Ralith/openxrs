@@ -204,7 +204,7 @@ mod tests {
             raw::PassthroughFB::NAME,
             raw::PassthroughHTC::NAME,
             raw::Maintenance1KHR::NAME,
-            FRAME_CONTROLLER_EXTENSION,
+            raw::FrameControllerInteractionVALVE::NAME,
         ];
         let set: ExtensionSet = IntoIterator::into_iter(extensions).collect();
         assert!(set.fb_passthrough);
@@ -230,7 +230,7 @@ mod tests {
             raw::PassthroughFB::NAME,
             raw::PassthroughHTC::NAME,
             raw::Maintenance1KHR::NAME,
-            FRAME_CONTROLLER_EXTENSION,
+            raw::FrameControllerInteractionVALVE::NAME,
         ];
         let mut props = [EXTENSION_PROP_INIT; 4];
         for i in 0..extensions.len() {
