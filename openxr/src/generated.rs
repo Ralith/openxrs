@@ -317,6 +317,8 @@ pub struct ExtensionSet {
     pub qcom_hand_tracking_gesture: bool,
     pub ultraleap_hand_tracking_forearm: bool,
     pub valve_analog_threshold: bool,
+    #[doc = r" A SteamVR extension for the Steam Frame controller interaction profile."]
+    pub valve_frame_controller_interaction: bool,
     pub varjo_quad_views: bool,
     pub varjo_foveated_rendering: bool,
     pub varjo_composition_layer_depth_test: bool,
@@ -989,6 +991,9 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::AnalogThresholdVALVE::NAME => {
                     out.valve_analog_threshold = true;
                 }
+                name if name == b"XR_VALVE_frame_controller_interaction\0" => {
+                    out.valve_frame_controller_interaction = true;
+                }
                 raw::QuadViewsVARJO::NAME => {
                     out.varjo_quad_views = true;
                 }
@@ -1387,6 +1392,8 @@ impl ExtensionSet {
             ultraleap_hand_tracking_forearm: self.ultraleap_hand_tracking_forearm
                 && !other.ultraleap_hand_tracking_forearm,
             valve_analog_threshold: self.valve_analog_threshold && !other.valve_analog_threshold,
+            valve_frame_controller_interaction: self.valve_frame_controller_interaction
+                && !other.valve_frame_controller_interaction,
             varjo_quad_views: self.varjo_quad_views && !other.varjo_quad_views,
             varjo_foveated_rendering: self.varjo_foveated_rendering
                 && !other.varjo_foveated_rendering,
@@ -1770,6 +1777,8 @@ impl ExtensionSet {
             ultraleap_hand_tracking_forearm: self.ultraleap_hand_tracking_forearm
                 && other.ultraleap_hand_tracking_forearm,
             valve_analog_threshold: self.valve_analog_threshold && other.valve_analog_threshold,
+            valve_frame_controller_interaction: self.valve_frame_controller_interaction
+                && other.valve_frame_controller_interaction,
             varjo_quad_views: self.varjo_quad_views && other.varjo_quad_views,
             varjo_foveated_rendering: self.varjo_foveated_rendering
                 && other.varjo_foveated_rendering,
@@ -2869,6 +2878,11 @@ impl ExtensionSet {
         {
             if self.valve_analog_threshold {
                 out.push(raw::AnalogThresholdVALVE::NAME);
+            }
+        }
+        {
+            if self.valve_frame_controller_interaction {
+                out.push(b"XR_VALVE_frame_controller_interaction\0");
             }
         }
         {

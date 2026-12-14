@@ -194,6 +194,8 @@ impl<'a> From<&'a [sys::ExtensionProperties]> for generated::ExtensionSet {
 
 #[cfg(test)]
 mod tests {
+    const FRAME_CONTROLLER_EXTENSION: &[u8] = b"XR_VALVE_frame_controller_interaction\0";
+
     #[test]
     fn extension_set_from_iter() {
         use crate::generated::{ExtensionSet, raw};
@@ -202,13 +204,16 @@ mod tests {
             raw::PassthroughFB::NAME,
             raw::PassthroughHTC::NAME,
             raw::Maintenance1KHR::NAME,
+            FRAME_CONTROLLER_EXTENSION,
         ];
         let set: ExtensionSet = IntoIterator::into_iter(extensions).collect();
         assert!(set.fb_passthrough);
         assert!(set.htc_passthrough);
         assert!(set.khr_maintenance1);
+        assert!(set.valve_frame_controller_interaction);
 
-        let _: [&[u8]; 3] = set.names().as_slice().try_into().unwrap();
+        let names: [&[u8]; 4] = set.names().as_slice().try_into().unwrap();
+        assert!(names.contains(&FRAME_CONTROLLER_EXTENSION));
     }
 
     #[test]
@@ -225,8 +230,9 @@ mod tests {
             raw::PassthroughFB::NAME,
             raw::PassthroughHTC::NAME,
             raw::Maintenance1KHR::NAME,
+            FRAME_CONTROLLER_EXTENSION,
         ];
-        let mut props = [EXTENSION_PROP_INIT; 3];
+        let mut props = [EXTENSION_PROP_INIT; 4];
         for i in 0..extensions.len() {
             // Safety: All extension names is less than `sys::MAX_EXTENSION_NAME_SIZE` bytes
             // long. And casting from `*const u8` to `*const c_char` is safe because they have
@@ -247,7 +253,9 @@ mod tests {
         assert!(set.fb_passthrough);
         assert!(set.htc_passthrough);
         assert!(set.khr_maintenance1);
+        assert!(set.valve_frame_controller_interaction);
 
-        let _: [&[u8]; 3] = set.names().as_slice().try_into().unwrap();
+        let names: [&[u8]; 4] = set.names().as_slice().try_into().unwrap();
+        assert!(names.contains(&FRAME_CONTROLLER_EXTENSION));
     }
 }
