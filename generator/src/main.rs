@@ -34,6 +34,7 @@ fn main() {
 
     let mut parser = Parser::new(source);
     parser.parse();
+    parser.add_valve_frame_controller_interaction();
     let mut sys_out = File::create(manifest_dir.join("../sys/src/generated.rs")).unwrap();
     let mut hl_out = File::create(manifest_dir.join("../openxr/src/generated.rs")).unwrap();
     write!(sys_out, "{}", parser.generate_sys()).unwrap();
@@ -90,6 +91,26 @@ impl Parser {
             api_version: None,
             base_headers: IndexMap::new(),
         }
+    }
+
+    /// Add `XR_VALVE_frame_controller_interaction`, which SteamVR advertises but the
+    /// registry does not define. The extension has no commands or types; its spec
+    /// version is not published, so it is given version 1.
+    fn add_valve_frame_controller_interaction(&mut self) {
+        const NAME: &str = "XR_VALVE_frame_controller_interaction";
+        let tag = self
+            .extensions
+            .get_mut("VALVE")
+            .expect("registry has no VALVE tag");
+        assert!(
+            !tag.extensions.iter().any(|ext| &*ext.name == NAME),
+            "the registry now defines {NAME}; remove add_valve_frame_controller_interaction"
+        );
+        tag.extensions.push(Extension {
+            name: NAME.into(),
+            version: 1,
+            commands: Vec::new(),
+        });
     }
 
     fn parse(&mut self) {

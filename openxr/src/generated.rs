@@ -317,6 +317,7 @@ pub struct ExtensionSet {
     pub qcom_hand_tracking_gesture: bool,
     pub ultraleap_hand_tracking_forearm: bool,
     pub valve_analog_threshold: bool,
+    pub valve_frame_controller_interaction: bool,
     pub varjo_quad_views: bool,
     pub varjo_foveated_rendering: bool,
     pub varjo_composition_layer_depth_test: bool,
@@ -989,6 +990,9 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::AnalogThresholdVALVE::NAME => {
                     out.valve_analog_threshold = true;
                 }
+                raw::FrameControllerInteractionVALVE::NAME => {
+                    out.valve_frame_controller_interaction = true;
+                }
                 raw::QuadViewsVARJO::NAME => {
                     out.varjo_quad_views = true;
                 }
@@ -1387,6 +1391,8 @@ impl ExtensionSet {
             ultraleap_hand_tracking_forearm: self.ultraleap_hand_tracking_forearm
                 && !other.ultraleap_hand_tracking_forearm,
             valve_analog_threshold: self.valve_analog_threshold && !other.valve_analog_threshold,
+            valve_frame_controller_interaction: self.valve_frame_controller_interaction
+                && !other.valve_frame_controller_interaction,
             varjo_quad_views: self.varjo_quad_views && !other.varjo_quad_views,
             varjo_foveated_rendering: self.varjo_foveated_rendering
                 && !other.varjo_foveated_rendering,
@@ -1770,6 +1776,8 @@ impl ExtensionSet {
             ultraleap_hand_tracking_forearm: self.ultraleap_hand_tracking_forearm
                 && other.ultraleap_hand_tracking_forearm,
             valve_analog_threshold: self.valve_analog_threshold && other.valve_analog_threshold,
+            valve_frame_controller_interaction: self.valve_frame_controller_interaction
+                && other.valve_frame_controller_interaction,
             varjo_quad_views: self.varjo_quad_views && other.varjo_quad_views,
             varjo_foveated_rendering: self.varjo_foveated_rendering
                 && other.varjo_foveated_rendering,
@@ -2872,6 +2880,11 @@ impl ExtensionSet {
             }
         }
         {
+            if self.valve_frame_controller_interaction {
+                out.push(raw::FrameControllerInteractionVALVE::NAME);
+            }
+        }
+        {
             if self.varjo_quad_views {
                 out.push(raw::QuadViewsVARJO::NAME);
             }
@@ -3168,6 +3181,7 @@ pub struct InstanceExtensions {
     pub qcom_hand_tracking_gesture: Option<raw::HandTrackingGestureQCOM>,
     pub ultraleap_hand_tracking_forearm: Option<raw::HandTrackingForearmULTRALEAP>,
     pub valve_analog_threshold: Option<raw::AnalogThresholdVALVE>,
+    pub valve_frame_controller_interaction: Option<raw::FrameControllerInteractionVALVE>,
     pub varjo_quad_views: Option<raw::QuadViewsVARJO>,
     pub varjo_foveated_rendering: Option<raw::FoveatedRenderingVARJO>,
     pub varjo_composition_layer_depth_test: Option<raw::CompositionLayerDepthTestVARJO>,
@@ -4307,6 +4321,11 @@ impl InstanceExtensions {
                 },
                 valve_analog_threshold: if required.valve_analog_threshold {
                     Some(raw::AnalogThresholdVALVE {})
+                } else {
+                    None
+                },
+                valve_frame_controller_interaction: if required.valve_frame_controller_interaction {
+                    Some(raw::FrameControllerInteractionVALVE {})
                 } else {
                     None
                 },
@@ -10770,6 +10789,12 @@ pub mod raw {
     impl AnalogThresholdVALVE {
         pub const VERSION: u32 = sys::VALVE_analog_threshold_SPEC_VERSION;
         pub const NAME: &'static [u8] = sys::VALVE_ANALOG_THRESHOLD_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct FrameControllerInteractionVALVE {}
+    impl FrameControllerInteractionVALVE {
+        pub const VERSION: u32 = sys::VALVE_frame_controller_interaction_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::VALVE_FRAME_CONTROLLER_INTERACTION_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
     pub struct QuadViewsVARJO {}
