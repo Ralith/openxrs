@@ -8,8 +8,11 @@ pub struct LocalizationMapML {
 }
 
 impl LocalizationMapML {
+    /// # Safety
+    ///
+    /// `inner.name` must contain a null terminator, and the bytes before it must be valid UTF-8.
     #[inline]
-    pub fn from_raw(inner: sys::LocalizationMapML) -> Self {
+    pub unsafe fn from_raw(inner: sys::LocalizationMapML) -> Self {
         Self {
             name: unsafe { fixed_str(&inner.name).into() },
             map_uuid: inner.map_uuid,

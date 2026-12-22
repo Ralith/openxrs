@@ -2143,7 +2143,7 @@ impl Parser {
                         LocalizationMapML
                     },
                     quote! {
-                          LocalizationMapML::from_raw(self.0.#ident)
+                          unsafe { LocalizationMapML::from_raw(self.0.#ident) }
                     },
                 )
             } else {
