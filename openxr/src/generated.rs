@@ -10977,11 +10977,18 @@ pub mod raw {
 pub(crate) mod builder {
     use crate::*;
     use std::{marker::PhantomData, mem, ops::Deref};
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct SwapchainSubImage<'a, G: Graphics> {
         inner: sys::SwapchainSubImage,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for SwapchainSubImage<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for SwapchainSubImage<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> SwapchainSubImage<'a, G> {
@@ -11037,11 +11044,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerProjectionView<'a, G: Graphics> {
         inner: sys::CompositionLayerProjectionView,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerProjectionView<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerProjectionView<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerProjectionView<'a, G> {
@@ -11231,11 +11245,18 @@ pub(crate) mod builder {
         _inner: sys::CompositionLayerBaseHeader,
         _marker: PhantomData<&'a G>,
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerProjection<'a, G: Graphics> {
         inner: sys::CompositionLayerProjection,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerProjection<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerProjection<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerProjection<'a, G> {
@@ -11301,11 +11322,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerQuad<'a, G: Graphics> {
         inner: sys::CompositionLayerQuad,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerQuad<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerQuad<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerQuad<'a, G> {
@@ -11385,11 +11413,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerCylinderKHR<'a, G: Graphics> {
         inner: sys::CompositionLayerCylinderKHR,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerCylinderKHR<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerCylinderKHR<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerCylinderKHR<'a, G> {
@@ -11479,11 +11514,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerCubeKHR<'a, G: Graphics> {
         inner: sys::CompositionLayerCubeKHR,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerCubeKHR<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerCubeKHR<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerCubeKHR<'a, G> {
@@ -11563,11 +11605,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerEquirectKHR<'a, G: Graphics> {
         inner: sys::CompositionLayerEquirectKHR,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerEquirectKHR<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerEquirectKHR<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerEquirectKHR<'a, G> {
@@ -11657,11 +11706,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerEquirect2KHR<'a, G: Graphics> {
         inner: sys::CompositionLayerEquirect2KHR,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerEquirect2KHR<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerEquirect2KHR<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerEquirect2KHR<'a, G> {
@@ -11756,11 +11812,18 @@ pub(crate) mod builder {
             Self::new()
         }
     }
-    #[derive(Copy, Clone)]
     #[repr(transparent)]
     pub struct CompositionLayerPassthroughFB<'a, G: Graphics> {
         inner: sys::CompositionLayerPassthroughFB,
         _marker: PhantomData<&'a G>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Copy for CompositionLayerPassthroughFB<'a, G> {}
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a, G: Graphics> Clone for CompositionLayerPassthroughFB<'a, G> {
+        fn clone(&self) -> Self {
+            *self
+        }
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a, G: Graphics> CompositionLayerPassthroughFB<'a, G> {

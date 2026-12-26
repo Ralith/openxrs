@@ -629,7 +629,7 @@ impl Drop for SessionInner {
 /// Type parameter for graphics API agnostic [`Session`]s
 pub enum AnyGraphics {}
 
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug)]
 pub struct SwapchainCreateInfo<G: Graphics> {
     pub create_flags: SwapchainCreateFlags,
     pub usage_flags: SwapchainUsageFlags,
@@ -640,6 +640,15 @@ pub struct SwapchainCreateInfo<G: Graphics> {
     pub face_count: u32,
     pub array_size: u32,
     pub mip_count: u32,
+}
+
+// Not derived because that would require `G: Copy`
+impl<G: Graphics> Copy for SwapchainCreateInfo<G> {}
+
+impl<G: Graphics> Clone for SwapchainCreateInfo<G> {
+    fn clone(&self) -> Self {
+        *self
+    }
 }
 
 #[derive(Copy, Clone, Default, PartialEq)]

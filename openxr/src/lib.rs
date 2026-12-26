@@ -258,4 +258,16 @@ mod tests {
         let names: [&[u8]; 4] = set.names().as_slice().try_into().unwrap();
         assert!(names.contains(&FRAME_CONTROLLER_EXTENSION));
     }
+
+    #[test]
+    fn graphics_structs_are_copy() {
+        use crate::*;
+        fn assert_copy<T: Copy>() {}
+        fn check<G: Graphics>() {
+            assert_copy::<SwapchainCreateInfo<G>>();
+            assert_copy::<SwapchainSubImage<G>>();
+            assert_copy::<CompositionLayerProjection<G>>();
+        }
+        check::<Vulkan>();
+    }
 }
