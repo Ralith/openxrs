@@ -1824,14 +1824,16 @@ impl Parser {
             let conds = conditions(name, s.extension.as_ref().map(|x| &x[..]));
             let inits = self.generate_builder_inits(s);
             let setters = self.generate_setters(meta, simple, s);
+            let (copy_derive, copy_impls) = base_meta.copy_clone(&ident, &conds);
             quote! {
                 #conds
-                #[derive(Copy, Clone)]
+                #copy_derive
                 #[repr(transparent)]
                 pub struct #ident #type_params {
                     inner: sys::#ident,
                     #marker
                 }
+                #copy_impls
                 #conds
                 #[allow(clippy::needless_lifetimes)]
                 impl #type_params #ident #type_args {
@@ -2049,14 +2051,16 @@ impl Parser {
         let inits = self.generate_builder_inits(s);
         let conds = conditions(name, s.extension.as_ref().map(|x| &x[..]));
         let conds2 = conds.clone();
+        let (copy_derive, copy_impls) = meta.get(name).unwrap().copy_clone(&ident, &conds);
         quote! {
-            #[derive(Copy, Clone)]
+            #copy_derive
             #[repr(transparent)]
             #conds
             pub struct #ident #type_params {
                 inner: sys::#ident,
                 #marker
             }
+            #copy_impls
             #conds2
             #[allow(clippy::needless_lifetimes)]
             impl #type_params #ident #type_args {
@@ -2215,6 +2219,28 @@ struct StructMeta {
 }
 
 impl StructMeta {
+    /// Returns the `Copy` and `Clone` derive or, for structs with a `G: Graphics` parameter, manual
+    /// impls, because the derived ones would require `G: Copy`
+    fn copy_clone(self, ident: &Ident, conds: &TokenStream) -> (TokenStream, TokenStream) {
+        if !self.has_graphics {
+            return (quote! { #[derive(Copy, Clone)] }, quote! {});
+        }
+        let (type_params, type_args, _, _) = self.type_params();
+        let impls = quote! {
+            #conds
+            #[allow(clippy::needless_lifetimes)]
+            impl #type_params Copy for #ident #type_args {}
+            #conds
+            #[allow(clippy::needless_lifetimes)]
+            impl #type_params Clone for #ident #type_args {
+                fn clone(&self) -> Self {
+                    *self
+                }
+            }
+        };
+        (quote! {}, impls)
+    }
+
     fn type_params(self) -> (TokenStream, TokenStream, TokenStream, TokenStream) {
         let mut params = Vec::new();
         let mut args = Vec::new();
