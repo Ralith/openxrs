@@ -1051,9 +1051,9 @@ impl Parser {
                 quote! {}
             };
             let derive_traits = if e.has_zero {
-                quote! { Copy, Clone, Eq, PartialEq, Default }
+                quote! { Copy, Clone, Eq, PartialEq, Default, Hash }
             } else {
-                quote! { Copy, Clone, Eq, PartialEq }
+                quote! { Copy, Clone, Eq, PartialEq, Hash }
             };
             quote! {
                 #[doc = #doc]
@@ -1116,7 +1116,7 @@ impl Parser {
             quote! {
                 #[doc = #doc]
                 #[repr(transparent)]
-                #[derive(Debug, Copy, Clone, Eq, PartialEq)]
+                #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
                 pub struct #ident(u64);
                 impl #ident {
                     #(#values)*
