@@ -85,7 +85,7 @@ pub const NULL_FUTURE_EXT: usize = 0usize;
 pub const MAX_COLOCATION_DISCOVERY_BUFFER_SIZE_META: usize = 1024usize;
 #[doc = "See [XrPassthroughCameraStateANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughCameraStateANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PassthroughCameraStateANDROID(i32);
 impl PassthroughCameraStateANDROID {
     #[doc = "The camera has been disabled by an app, the system or the user."]
@@ -117,7 +117,7 @@ impl fmt::Debug for PassthroughCameraStateANDROID {
 }
 #[doc = "See [XrTrackableMarkerTrackingModeANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackableMarkerTrackingModeANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct TrackableMarkerTrackingModeANDROID(i32);
 impl TrackableMarkerTrackingModeANDROID {
     #[doc = "Tracking dynamic markers. This mode has the highest accuracy and works on moving and static markers, but also has the highest power consumption."]
@@ -143,7 +143,7 @@ impl fmt::Debug for TrackableMarkerTrackingModeANDROID {
 }
 #[doc = "See [XrTrackableMarkerDictionaryANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackableMarkerDictionaryANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct TrackableMarkerDictionaryANDROID(i32);
 impl TrackableMarkerDictionaryANDROID {
     pub const ARUCO_4X4_50: TrackableMarkerDictionaryANDROID = Self(0i32);
@@ -203,7 +203,7 @@ impl fmt::Debug for TrackableMarkerDictionaryANDROID {
 }
 #[doc = "See [XrLoaderInterfaceStructs](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLoaderInterfaceStructs)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LoaderInterfaceStructs(i32);
 impl LoaderInterfaceStructs {
     pub const UNINTIALIZED: LoaderInterfaceStructs = Self(0i32);
@@ -235,7 +235,7 @@ impl fmt::Debug for LoaderInterfaceStructs {
 }
 #[doc = "Structure type enumerant - see [XrStructureType](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrStructureType)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct StructureType(i32);
 impl StructureType {
     pub const UNKNOWN: StructureType = Self(0i32);
@@ -2069,7 +2069,7 @@ impl fmt::Debug for StructureType {
 }
 #[doc = "Error and return codes - see [XrResult](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrResult)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct Result(i32);
 impl Result {
     #[doc = "Function successfully completed."]
@@ -3230,7 +3230,7 @@ impl fmt::Display for Result {
 impl std::error::Error for Result {}
 #[doc = "Enums to track objects of various types - see [XrObjectType](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrObjectType)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct ObjectType(i32);
 impl ObjectType {
     pub const UNKNOWN: ObjectType = Self(0i32);
@@ -3434,7 +3434,7 @@ impl fmt::Debug for ObjectType {
 }
 #[doc = "Android Thread Types - see [XrAndroidThreadTypeKHR](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrAndroidThreadTypeKHR)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct AndroidThreadTypeKHR(i32);
 impl AndroidThreadTypeKHR {
     pub const APPLICATION_MAIN: AndroidThreadTypeKHR = Self(1i32);
@@ -3462,7 +3462,7 @@ impl fmt::Debug for AndroidThreadTypeKHR {
 }
 #[doc = "eye visibility selector - see [XrEyeVisibility](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEyeVisibility)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct EyeVisibility(i32);
 impl EyeVisibility {
     #[doc = "Display in both eyes."]
@@ -3491,7 +3491,7 @@ impl fmt::Debug for EyeVisibility {
 }
 #[doc = "See [XrActionType](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrActionType)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ActionType(i32);
 impl ActionType {
     pub const BOOLEAN_INPUT: ActionType = Self(1i32);
@@ -3521,7 +3521,7 @@ impl fmt::Debug for ActionType {
 }
 #[doc = "See [XrReferenceSpaceType](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrReferenceSpaceType)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ReferenceSpaceType(i32);
 impl ReferenceSpaceType {
     pub const VIEW: ReferenceSpaceType = Self(1i32);
@@ -3558,7 +3558,7 @@ impl fmt::Debug for ReferenceSpaceType {
 }
 #[doc = "See [XrFormFactor](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFormFactor)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FormFactor(i32);
 impl FormFactor {
     pub const HEAD_MOUNTED_DISPLAY: FormFactor = Self(1i32);
@@ -3582,7 +3582,7 @@ impl fmt::Debug for FormFactor {
 }
 #[doc = "See [XrViewConfigurationType](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrViewConfigurationType)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ViewConfigurationType(i32);
 impl ViewConfigurationType {
     pub const PRIMARY_MONO: ViewConfigurationType = Self(1i32);
@@ -3614,7 +3614,7 @@ impl fmt::Debug for ViewConfigurationType {
 }
 #[doc = "See [XrEnvironmentBlendMode](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEnvironmentBlendMode)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct EnvironmentBlendMode(i32);
 impl EnvironmentBlendMode {
     pub const OPAQUE: EnvironmentBlendMode = Self(1i32);
@@ -3640,7 +3640,7 @@ impl fmt::Debug for EnvironmentBlendMode {
 }
 #[doc = "See [XrSessionState](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSessionState)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SessionState(i32);
 impl SessionState {
     pub const UNKNOWN: SessionState = Self(0i32);
@@ -3678,7 +3678,7 @@ impl fmt::Debug for SessionState {
 }
 #[doc = "See [XrPerfSettingsDomainEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerfSettingsDomainEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PerfSettingsDomainEXT(i32);
 impl PerfSettingsDomainEXT {
     #[doc = "Indicates that the performance settings or notification applies to CPU domain"]
@@ -3704,7 +3704,7 @@ impl fmt::Debug for PerfSettingsDomainEXT {
 }
 #[doc = "See [XrPerfSettingsSubDomainEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerfSettingsSubDomainEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PerfSettingsSubDomainEXT(i32);
 impl PerfSettingsSubDomainEXT {
     #[doc = "Indicates that the performance notification originates from the COMPOSITING sub-domain"]
@@ -3733,7 +3733,7 @@ impl fmt::Debug for PerfSettingsSubDomainEXT {
 }
 #[doc = "See [XrPerfSettingsLevelEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerfSettingsLevelEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PerfSettingsLevelEXT(i32);
 impl PerfSettingsLevelEXT {
     #[doc = "Performance settings hint used by the application to indicate that it enters a non-XR section (head-locked / static screen), during which power savings are to be prioritized"]
@@ -3765,7 +3765,7 @@ impl fmt::Debug for PerfSettingsLevelEXT {
 }
 #[doc = "See [XrPerfSettingsNotificationLevelEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerfSettingsNotificationLevelEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PerfSettingsNotificationLevelEXT(i32);
 impl PerfSettingsNotificationLevelEXT {
     #[doc = "Notifies that the sub-domain has reached a level where no further actions other than currently applied are necessary"]
@@ -3794,7 +3794,7 @@ impl fmt::Debug for PerfSettingsNotificationLevelEXT {
 }
 #[doc = "See [XrVisibilityMaskTypeKHR](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrVisibilityMaskTypeKHR)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct VisibilityMaskTypeKHR(i32);
 impl VisibilityMaskTypeKHR {
     #[doc = "exclusive mesh; indicates that which the viewer cannot see."]
@@ -3823,7 +3823,7 @@ impl fmt::Debug for VisibilityMaskTypeKHR {
 }
 #[doc = "See [XrSpatialGraphNodeTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialGraphNodeTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialGraphNodeTypeMSFT(i32);
 impl SpatialGraphNodeTypeMSFT {
     pub const STATIC: SpatialGraphNodeTypeMSFT = Self(1i32);
@@ -3847,7 +3847,7 @@ impl fmt::Debug for SpatialGraphNodeTypeMSFT {
 }
 #[doc = "See [XrBlendFactorFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBlendFactorFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BlendFactorFB(i32);
 impl BlendFactorFB {
     pub const ZERO: BlendFactorFB = Self(0i32);
@@ -3879,7 +3879,7 @@ impl fmt::Debug for BlendFactorFB {
 }
 #[doc = "See [XrSpaceComponentTypeFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpaceComponentTypeFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpaceComponentTypeFB(i32);
 impl SpaceComponentTypeFB {
     #[doc = "Enables tracking the 6 DOF pose of the XrSpace with xrLocateSpace."]
@@ -3926,7 +3926,7 @@ impl fmt::Debug for SpaceComponentTypeFB {
 }
 #[doc = "See [XrWindingOrderFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrWindingOrderFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct WindingOrderFB(i32);
 impl WindingOrderFB {
     #[doc = "Winding order is unknown and the runtime cannot make any assumptions on the triangle orientation"]
@@ -3955,7 +3955,7 @@ impl fmt::Debug for WindingOrderFB {
 }
 #[doc = "See [XrPassthroughLayerPurposeFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughLayerPurposeFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PassthroughLayerPurposeFB(i32);
 impl PassthroughLayerPurposeFB {
     #[doc = "Reconstruction passthrough (full screen environment)"]
@@ -3987,7 +3987,7 @@ impl fmt::Debug for PassthroughLayerPurposeFB {
 }
 #[doc = "See [XrSpaceQueryActionFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpaceQueryActionFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpaceQueryActionFB(i32);
 impl SpaceQueryActionFB {
     #[doc = "Tells the query to perform a load operation on any XrSpace returned by the query."]
@@ -4010,7 +4010,7 @@ impl fmt::Debug for SpaceQueryActionFB {
 }
 #[doc = "See [XrSpaceStorageLocationFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpaceStorageLocationFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpaceStorageLocationFB(i32);
 impl SpaceStorageLocationFB {
     #[doc = "Invalid storage location"]
@@ -4039,7 +4039,7 @@ impl fmt::Debug for SpaceStorageLocationFB {
 }
 #[doc = "See [XrSpacePersistenceModeFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpacePersistenceModeFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpacePersistenceModeFB(i32);
 impl SpacePersistenceModeFB {
     #[doc = "Invalid storage persistence"]
@@ -4065,7 +4065,7 @@ impl fmt::Debug for SpacePersistenceModeFB {
 }
 #[doc = "See [XrSemanticLabelMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSemanticLabelMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SemanticLabelMETA(i32);
 impl SemanticLabelMETA {
     #[doc = "Unknown. This is a valid label that is used when the runtime is not able to classify the entity using another label, or when the application does not recognize the label."]
@@ -4109,7 +4109,7 @@ impl fmt::Debug for SemanticLabelMETA {
 }
 #[doc = "See [XrExternalCameraAttachedToDeviceOCULUS](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrExternalCameraAttachedToDeviceOCULUS)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct ExternalCameraAttachedToDeviceOCULUS(i32);
 impl ExternalCameraAttachedToDeviceOCULUS {
     #[doc = "External camera is at a fixed point in LOCAL space"]
@@ -4141,7 +4141,7 @@ impl fmt::Debug for ExternalCameraAttachedToDeviceOCULUS {
 }
 #[doc = "See [XrPassthroughColorLutChannelsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughColorLutChannelsMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PassthroughColorLutChannelsMETA(i32);
 impl PassthroughColorLutChannelsMETA {
     pub const RGB: PassthroughColorLutChannelsMETA = Self(1i32);
@@ -4165,7 +4165,7 @@ impl fmt::Debug for PassthroughColorLutChannelsMETA {
 }
 #[doc = "See [XrPerformanceMetricsCounterUnitMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerformanceMetricsCounterUnitMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PerformanceMetricsCounterUnitMETA(i32);
 impl PerformanceMetricsCounterUnitMETA {
     #[doc = "the performance counter unit is generic (unspecified)."]
@@ -4200,7 +4200,7 @@ impl fmt::Debug for PerformanceMetricsCounterUnitMETA {
 }
 #[doc = "See [XrFacialTrackingTypeHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFacialTrackingTypeHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FacialTrackingTypeHTC(i32);
 impl FacialTrackingTypeHTC {
     #[doc = "Specifies this handle will observe eye expressions, with values indexed by XrEyeExpressionHTC whose count is XR_FACIAL_EXPRESSION_EYE_COUNT_HTC."]
@@ -4226,7 +4226,7 @@ impl fmt::Debug for FacialTrackingTypeHTC {
 }
 #[doc = "See [XrEyeExpressionHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEyeExpressionHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct EyeExpressionHTC(i32);
 impl EyeExpressionHTC {
     pub const LEFT_BLINK: EyeExpressionHTC = Self(0i32);
@@ -4274,7 +4274,7 @@ impl fmt::Debug for EyeExpressionHTC {
 }
 #[doc = "See [XrLipExpressionHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLipExpressionHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LipExpressionHTC(i32);
 impl LipExpressionHTC {
     pub const JAW_RIGHT: LipExpressionHTC = Self(0i32);
@@ -4376,7 +4376,7 @@ impl fmt::Debug for LipExpressionHTC {
 }
 #[doc = "See [XrPassthroughFormHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughFormHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PassthroughFormHTC(i32);
 impl PassthroughFormHTC {
     #[doc = "Presents the passthrough with full of the entire screen."]
@@ -4402,7 +4402,7 @@ impl fmt::Debug for PassthroughFormHTC {
 }
 #[doc = "See [XrFoveationModeHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationModeHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FoveationModeHTC(i32);
 impl FoveationModeHTC {
     #[doc = "No foveation"]
@@ -4434,7 +4434,7 @@ impl fmt::Debug for FoveationModeHTC {
 }
 #[doc = "See [XrFoveationLevelHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationLevelHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FoveationLevelHTC(i32);
 impl FoveationLevelHTC {
     #[doc = "No foveation"]
@@ -4466,7 +4466,7 @@ impl fmt::Debug for FoveationLevelHTC {
 }
 #[doc = "See [XrFaceParameterIndicesANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceParameterIndicesANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceParameterIndicesANDROID(i32);
 impl FaceParameterIndicesANDROID {
     #[doc = "The left brow lowerer blendshape parameter."]
@@ -4690,7 +4690,7 @@ impl fmt::Debug for FaceParameterIndicesANDROID {
 }
 #[doc = "See [XrFaceTrackingStateANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceTrackingStateANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceTrackingStateANDROID(i32);
 impl FaceTrackingStateANDROID {
     #[doc = "Indicates that face tracking is paused but may be resumed in the future."]
@@ -4719,7 +4719,7 @@ impl fmt::Debug for FaceTrackingStateANDROID {
 }
 #[doc = "See [XrFaceConfidenceRegionsANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceConfidenceRegionsANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceConfidenceRegionsANDROID(i32);
 impl FaceConfidenceRegionsANDROID {
     #[doc = "Confidence corresponding to the lower region."]
@@ -4748,7 +4748,7 @@ impl fmt::Debug for FaceConfidenceRegionsANDROID {
 }
 #[doc = "See [XrTrackingStateANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackingStateANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct TrackingStateANDROID(i32);
 impl TrackingStateANDROID {
     #[doc = "Indicates that the trackable or anchor tracking is paused but may be resumed in the future."]
@@ -4777,7 +4777,7 @@ impl fmt::Debug for TrackingStateANDROID {
 }
 #[doc = "See [XrTrackableTypeANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackableTypeANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct TrackableTypeANDROID(i32);
 impl TrackableTypeANDROID {
     #[doc = "Indicates that the trackable is not valid."]
@@ -4818,7 +4818,7 @@ impl fmt::Debug for TrackableTypeANDROID {
 }
 #[doc = "See [XrPlaneTypeANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneTypeANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PlaneTypeANDROID(i32);
 impl PlaneTypeANDROID {
     #[doc = "A horizontal plane facing downward (for example a ceiling)."]
@@ -4850,7 +4850,7 @@ impl fmt::Debug for PlaneTypeANDROID {
 }
 #[doc = "See [XrPlaneLabelANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneLabelANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PlaneLabelANDROID(i32);
 impl PlaneLabelANDROID {
     #[doc = "It was not possible to label the plane"]
@@ -4885,7 +4885,7 @@ impl fmt::Debug for PlaneLabelANDROID {
 }
 #[doc = "See [XrObjectLabelANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrObjectLabelANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct ObjectLabelANDROID(i32);
 impl ObjectLabelANDROID {
     #[doc = "It was not possible to label the object."]
@@ -4917,7 +4917,7 @@ impl fmt::Debug for ObjectLabelANDROID {
 }
 #[doc = "See [XrAnchorPersistStateANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrAnchorPersistStateANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct AnchorPersistStateANDROID(i32);
 impl AnchorPersistStateANDROID {
     #[doc = "Anchor has not been requested to be persisted by the app."]
@@ -4946,7 +4946,7 @@ impl fmt::Debug for AnchorPersistStateANDROID {
 }
 #[doc = "See [XrPerformanceMetricsCounterUnitANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerformanceMetricsCounterUnitANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PerformanceMetricsCounterUnitANDROID(i32);
 impl PerformanceMetricsCounterUnitANDROID {
     #[doc = "The performance counter unit is generic (unspecified)."]
@@ -4981,7 +4981,7 @@ impl fmt::Debug for PerformanceMetricsCounterUnitANDROID {
 }
 #[doc = "See [XrQrCodeTrackingModeANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrQrCodeTrackingModeANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct QrCodeTrackingModeANDROID(i32);
 impl QrCodeTrackingModeANDROID {
     #[doc = "Tracking dynamic QR codes. This mode has the highest accuracy and works on moving and static QR codes, but also has the highest power consumption."]
@@ -5007,7 +5007,7 @@ impl fmt::Debug for QrCodeTrackingModeANDROID {
 }
 #[doc = "See [XrWindingOrderANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrWindingOrderANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct WindingOrderANDROID(i32);
 impl WindingOrderANDROID {
     #[doc = "Winding order of the mesh's triangles is not known."]
@@ -5036,7 +5036,7 @@ impl fmt::Debug for WindingOrderANDROID {
 }
 #[doc = "See [XrSceneMeshSemanticLabelSetANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneMeshSemanticLabelSetANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SceneMeshSemanticLabelSetANDROID(i32);
 impl SceneMeshSemanticLabelSetANDROID {
     #[doc = "This semantic label set represents absence of semantic labels."]
@@ -5062,7 +5062,7 @@ impl fmt::Debug for SceneMeshSemanticLabelSetANDROID {
 }
 #[doc = "See [XrSceneMeshSemanticLabelANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneMeshSemanticLabelANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SceneMeshSemanticLabelANDROID(i32);
 impl SceneMeshSemanticLabelANDROID {
     #[doc = "This semantic label indicates that the corresponding mesh element represents an unknown object."]
@@ -5097,7 +5097,7 @@ impl fmt::Debug for SceneMeshSemanticLabelANDROID {
 }
 #[doc = "See [XrSceneMeshTrackingStateANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneMeshTrackingStateANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SceneMeshTrackingStateANDROID(i32);
 impl SceneMeshTrackingStateANDROID {
     #[doc = "The tracker is not yet ready to provide mesh data."]
@@ -5129,7 +5129,7 @@ impl fmt::Debug for SceneMeshTrackingStateANDROID {
 }
 #[doc = "See [XrLocalDimmingModeMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLocalDimmingModeMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LocalDimmingModeMETA(i32);
 impl LocalDimmingModeMETA {
     #[doc = "Local dimming is turned off by default for the current submitted frame. This is the same as not chaining XrLocalDimmingModeMETA."]
@@ -5155,7 +5155,7 @@ impl fmt::Debug for LocalDimmingModeMETA {
 }
 #[doc = "See [XrFaceExpressionFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceExpressionFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceExpressionFB(i32);
 impl FaceExpressionFB {
     pub const BROW_LOWERER_L: FaceExpressionFB = Self(0i32);
@@ -5303,7 +5303,7 @@ impl fmt::Debug for FaceExpressionFB {
 }
 #[doc = "See [XrFaceExpressionSetFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceExpressionSetFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceExpressionSetFB(i32);
 impl FaceExpressionSetFB {
     #[doc = "indicates that the created XrFaceTrackerFB tracks the set of blend shapes described by XrFaceExpressionFB enum, i.e. the xrGetFaceExpressionWeightsFB function returns an array of blend shapes with the count of XR_FACE_EXPRESSION_COUNT_FB and can: be indexed using XrFaceExpressionFB."]
@@ -5326,7 +5326,7 @@ impl fmt::Debug for FaceExpressionSetFB {
 }
 #[doc = "See [XrFaceConfidenceFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceConfidenceFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceConfidenceFB(i32);
 impl FaceConfidenceFB {
     pub const LOWER_FACE: FaceConfidenceFB = Self(0i32);
@@ -5352,7 +5352,7 @@ impl fmt::Debug for FaceConfidenceFB {
 }
 #[doc = "See [XrFaceExpression2FB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceExpression2FB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceExpression2FB(i32);
 impl FaceExpression2FB {
     pub const BROW_LOWERER_L: FaceExpression2FB = Self(0i32);
@@ -5514,7 +5514,7 @@ impl fmt::Debug for FaceExpression2FB {
 }
 #[doc = "See [XrFaceExpressionSet2FB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceExpressionSet2FB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceExpressionSet2FB(i32);
 impl FaceExpressionSet2FB {
     #[doc = "indicates that the created XrFaceTracker2FB tracks the set of blend shapes described by XrFaceExpression2FB enum, i.e. the xrGetFaceExpressionWeights2FB function returns an array of blend shapes with the count of XR_FACE_EXPRESSION2_COUNT_FB and can: be indexed using XrFaceExpression2FB."]
@@ -5537,7 +5537,7 @@ impl fmt::Debug for FaceExpressionSet2FB {
 }
 #[doc = "See [XrFaceTrackingDataSource2FB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceTrackingDataSource2FB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceTrackingDataSource2FB(i32);
 impl FaceTrackingDataSource2FB {
     #[doc = "face tracking uses visual data to estimate expressions. Face tracking may use audio to further improve the quality of face tracking."]
@@ -5563,7 +5563,7 @@ impl fmt::Debug for FaceTrackingDataSource2FB {
 }
 #[doc = "See [XrFaceConfidence2FB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceConfidence2FB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceConfidence2FB(i32);
 impl FaceConfidence2FB {
     pub const LOWER_FACE: FaceConfidence2FB = Self(0i32);
@@ -5589,7 +5589,7 @@ impl fmt::Debug for FaceConfidence2FB {
 }
 #[doc = "See [XrBodyJointFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BodyJointFB(i32);
 impl BodyJointFB {
     pub const ROOT: BodyJointFB = Self(0i32);
@@ -5753,7 +5753,7 @@ impl fmt::Debug for BodyJointFB {
 }
 #[doc = "Describes the set of body joints to track when creating an XrBodyTrackerFB. - see [XrBodyJointSetFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointSetFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BodyJointSetFB(i32);
 impl BodyJointSetFB {
     #[doc = "Indicates that the created XrBodyTrackerFB tracks the set of body joints described by XrBodyJointFB enum, i.e. the xrLocateBodyJointsFB function returns an array of joint locations with the count of XR_BODY_JOINT_COUNT_FB and can be indexed using XrBodyJointFB. This includes the upper body, both hands, and torso."]
@@ -5779,7 +5779,7 @@ impl fmt::Debug for BodyJointSetFB {
 }
 #[doc = "See [XrFullBodyJointMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFullBodyJointMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FullBodyJointMETA(i32);
 impl FullBodyJointMETA {
     pub const ROOT: FullBodyJointMETA = Self(0i32);
@@ -5971,7 +5971,7 @@ impl fmt::Debug for FullBodyJointMETA {
 }
 #[doc = "See [XrBodyTrackingCalibrationStateMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyTrackingCalibrationStateMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct BodyTrackingCalibrationStateMETA(i32);
 impl BodyTrackingCalibrationStateMETA {
     #[doc = "Valid calibration, body tracking expected to be stable."]
@@ -6000,7 +6000,7 @@ impl fmt::Debug for BodyTrackingCalibrationStateMETA {
 }
 #[doc = "See [XrBodyTrackingFidelityMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyTrackingFidelityMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct BodyTrackingFidelityMETA(i32);
 impl BodyTrackingFidelityMETA {
     #[doc = "This value indicates that the body tracking runtime uses a simpler algorithm or less input to estimate the body pose in a way that trades off pose quality for system performance. For example, low fidelity may not accurately track a user's elbows."]
@@ -6026,7 +6026,7 @@ impl fmt::Debug for BodyTrackingFidelityMETA {
 }
 #[doc = "See [XrEyePositionFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEyePositionFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct EyePositionFB(i32);
 impl EyePositionFB {
     #[doc = "Specifies the position of the left eye."]
@@ -6055,7 +6055,7 @@ impl fmt::Debug for EyePositionFB {
 }
 #[doc = "See [XrTrackingOptimizationSettingsDomainQCOM](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackingOptimizationSettingsDomainQCOM)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct TrackingOptimizationSettingsDomainQCOM(i32);
 impl TrackingOptimizationSettingsDomainQCOM {
     #[doc = "Setting applies to all QCOM tracking extensions."]
@@ -6078,7 +6078,7 @@ impl fmt::Debug for TrackingOptimizationSettingsDomainQCOM {
 }
 #[doc = "See [XrTrackingOptimizationSettingsHintQCOM](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackingOptimizationSettingsHintQCOM)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct TrackingOptimizationSettingsHintQCOM(i32);
 impl TrackingOptimizationSettingsHintQCOM {
     #[doc = "Used by the application to indicate that it does not have a preference to optimize for. The run-time is understood to choose a balanced approach."]
@@ -6113,7 +6113,7 @@ impl fmt::Debug for TrackingOptimizationSettingsHintQCOM {
 }
 #[doc = "See [XrForceFeedbackCurlLocationMNDX](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrForceFeedbackCurlLocationMNDX)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct ForceFeedbackCurlLocationMNDX(i32);
 impl ForceFeedbackCurlLocationMNDX {
     #[doc = "force feedback for thumb curl"]
@@ -6148,7 +6148,7 @@ impl fmt::Debug for ForceFeedbackCurlLocationMNDX {
 }
 #[doc = "See [XrPlaneDetectionStateEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneDetectionStateEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PlaneDetectionStateEXT(i32);
 impl PlaneDetectionStateEXT {
     pub const NONE: PlaneDetectionStateEXT = Self(0i32);
@@ -6178,7 +6178,7 @@ impl fmt::Debug for PlaneDetectionStateEXT {
 }
 #[doc = "See [XrPlaneDetectorOrientationEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneDetectorOrientationEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PlaneDetectorOrientationEXT(i32);
 impl PlaneDetectorOrientationEXT {
     #[doc = "The detected plane is horizontal and faces upward (e.g. floor)."]
@@ -6210,7 +6210,7 @@ impl fmt::Debug for PlaneDetectorOrientationEXT {
 }
 #[doc = "See [XrPlaneDetectorSemanticTypeEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneDetectorSemanticTypeEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PlaneDetectorSemanticTypeEXT(i32);
 impl PlaneDetectorSemanticTypeEXT {
     #[doc = "The runtime was unable to classify this plane."]
@@ -6245,7 +6245,7 @@ impl fmt::Debug for PlaneDetectorSemanticTypeEXT {
 }
 #[doc = "See [XrVirtualKeyboardLocationTypeMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrVirtualKeyboardLocationTypeMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct VirtualKeyboardLocationTypeMETA(i32);
 impl VirtualKeyboardLocationTypeMETA {
     #[doc = "Indicates that the application will provide the position and scale of the keyboard."]
@@ -6274,7 +6274,7 @@ impl fmt::Debug for VirtualKeyboardLocationTypeMETA {
 }
 #[doc = "See [XrVirtualKeyboardInputSourceMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrVirtualKeyboardInputSourceMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct VirtualKeyboardInputSourceMETA(i32);
 impl VirtualKeyboardInputSourceMETA {
     #[doc = "Left controller ray."]
@@ -6318,7 +6318,7 @@ impl fmt::Debug for VirtualKeyboardInputSourceMETA {
 }
 #[doc = "See [XrHeadsetFitStatusML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHeadsetFitStatusML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct HeadsetFitStatusML(i32);
 impl HeadsetFitStatusML {
     #[doc = "Headset fit status not available for unknown reason."]
@@ -6350,7 +6350,7 @@ impl fmt::Debug for HeadsetFitStatusML {
 }
 #[doc = "See [XrEyeCalibrationStatusML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEyeCalibrationStatusML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct EyeCalibrationStatusML(i32);
 impl EyeCalibrationStatusML {
     #[doc = "Eye calibration status not available for unknown reason."]
@@ -6382,7 +6382,7 @@ impl fmt::Debug for EyeCalibrationStatusML {
 }
 #[doc = "See [XrLocalizationMapStateML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLocalizationMapStateML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LocalizationMapStateML(i32);
 impl LocalizationMapStateML {
     #[doc = "The system is not localized into a map. Features like Spatial Anchors relying on localization will not work."]
@@ -6414,7 +6414,7 @@ impl fmt::Debug for LocalizationMapStateML {
 }
 #[doc = "See [XrLocalizationMapTypeML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLocalizationMapTypeML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LocalizationMapTypeML(i32);
 impl LocalizationMapTypeML {
     #[doc = "The system is localized into an On-Device map, published anchors are not shared between different devices."]
@@ -6440,7 +6440,7 @@ impl fmt::Debug for LocalizationMapTypeML {
 }
 #[doc = "See [XrLocalizationMapConfidenceML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLocalizationMapConfidenceML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LocalizationMapConfidenceML(i32);
 impl LocalizationMapConfidenceML {
     #[doc = "The localization map has poor confidence, systems relying on the localization map are likely to have poor performance."]
@@ -6472,7 +6472,7 @@ impl fmt::Debug for LocalizationMapConfidenceML {
 }
 #[doc = "See [XrMarkerDetectorProfileML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorProfileML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorProfileML(i32);
 impl MarkerDetectorProfileML {
     #[doc = "Tracker profile that covers standard use cases. If this does not suite the needs of the application try the other profiles listed below."]
@@ -6510,7 +6510,7 @@ impl fmt::Debug for MarkerDetectorProfileML {
 }
 #[doc = "See [XrMarkerTypeML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerTypeML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerTypeML(i32);
 impl MarkerTypeML {
     #[doc = "Aruco Marker detection and localization. The marker id of the Aruco marker is available via xrGetMarkerNumberML."]
@@ -6548,7 +6548,7 @@ impl fmt::Debug for MarkerTypeML {
 }
 #[doc = "See [XrMarkerArucoDictML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerArucoDictML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerArucoDictML(i32);
 impl MarkerArucoDictML {
     #[doc = "4 by 4 pixel Aruco marker dictionary with 50 IDs."]
@@ -6616,7 +6616,7 @@ impl fmt::Debug for MarkerArucoDictML {
 }
 #[doc = "See [XrMarkerAprilTagDictML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerAprilTagDictML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerAprilTagDictML(i32);
 impl MarkerAprilTagDictML {
     #[doc = "4 by 4 bits, minimum Hamming distance between any two codes = 5, 30 codes."]
@@ -6648,7 +6648,7 @@ impl fmt::Debug for MarkerAprilTagDictML {
 }
 #[doc = "See [XrMarkerDetectorFpsML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorFpsML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorFpsML(i32);
 impl MarkerDetectorFpsML {
     #[doc = "Low FPS."]
@@ -6680,7 +6680,7 @@ impl fmt::Debug for MarkerDetectorFpsML {
 }
 #[doc = "See [XrMarkerDetectorResolutionML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorResolutionML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorResolutionML(i32);
 impl MarkerDetectorResolutionML {
     #[doc = "Low Resolution."]
@@ -6709,7 +6709,7 @@ impl fmt::Debug for MarkerDetectorResolutionML {
 }
 #[doc = "See [XrMarkerDetectorCameraML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorCameraML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorCameraML(i32);
 impl MarkerDetectorCameraML {
     #[doc = "Single RGB camera."]
@@ -6735,7 +6735,7 @@ impl fmt::Debug for MarkerDetectorCameraML {
 }
 #[doc = "See [XrMarkerDetectorCornerRefineMethodML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorCornerRefineMethodML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorCornerRefineMethodML(i32);
 impl MarkerDetectorCornerRefineMethodML {
     #[doc = "No refinement. Inaccurate corners."]
@@ -6767,7 +6767,7 @@ impl fmt::Debug for MarkerDetectorCornerRefineMethodML {
 }
 #[doc = "See [XrMarkerDetectorFullAnalysisIntervalML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorFullAnalysisIntervalML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorFullAnalysisIntervalML(i32);
 impl MarkerDetectorFullAnalysisIntervalML {
     #[doc = "Detector analyzes every frame fully."]
@@ -6799,7 +6799,7 @@ impl fmt::Debug for MarkerDetectorFullAnalysisIntervalML {
 }
 #[doc = "See [XrMarkerDetectorStatusML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMarkerDetectorStatusML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct MarkerDetectorStatusML(i32);
 impl MarkerDetectorStatusML {
     #[doc = "The marker detector is working on a new snapshot."]
@@ -6828,7 +6828,7 @@ impl fmt::Debug for MarkerDetectorStatusML {
 }
 #[doc = "Each facial blend shape describes an area/region of a face. - see [XrFacialBlendShapeML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFacialBlendShapeML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FacialBlendShapeML(i32);
 impl FacialBlendShapeML {
     pub const BROW_LOWERER_L: FacialBlendShapeML = Self(0i32);
@@ -6940,7 +6940,7 @@ impl fmt::Debug for FacialBlendShapeML {
 }
 #[doc = "See [XrFutureStateEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFutureStateEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FutureStateEXT(i32);
 impl FutureStateEXT {
     pub const PENDING: FutureStateEXT = Self(1i32);
@@ -6964,7 +6964,7 @@ impl fmt::Debug for FutureStateEXT {
 }
 #[doc = "See [XrSpatialCapabilityEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialCapabilityEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialCapabilityEXT(i32);
 impl SpatialCapabilityEXT {
     #[doc = "Plane tracking"]
@@ -7008,7 +7008,7 @@ impl fmt::Debug for SpatialCapabilityEXT {
 }
 #[doc = "See [XrSpatialCapabilityFeatureEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialCapabilityFeatureEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialCapabilityFeatureEXT(i32);
 impl SpatialCapabilityFeatureEXT {
     #[doc = "Capability feature to allow applications to specify the size for the markers. Corresponding config structure is XrSpatialMarkerSizeEXT"]
@@ -7034,7 +7034,7 @@ impl fmt::Debug for SpatialCapabilityFeatureEXT {
 }
 #[doc = "See [XrSpatialComponentTypeEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialComponentTypeEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialComponentTypeEXT(i32);
 impl SpatialComponentTypeEXT {
     #[doc = "Component that provides the 2D bounds for a spatial entity. Corresponding list structure is XrSpatialComponentBounded2DListEXT; Corresponding data structure is XrSpatialBounded2DDataEXT"]
@@ -7096,7 +7096,7 @@ impl fmt::Debug for SpatialComponentTypeEXT {
 }
 #[doc = "See [XrSpatialEntityTrackingStateEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialEntityTrackingStateEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialEntityTrackingStateEXT(i32);
 impl SpatialEntityTrackingStateEXT {
     #[doc = "The runtime has stopped tracking this entity and will never resume tracking it."]
@@ -7125,7 +7125,7 @@ impl fmt::Debug for SpatialEntityTrackingStateEXT {
 }
 #[doc = "See [XrSpatialBufferTypeEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialBufferTypeEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialBufferTypeEXT(i32);
 impl SpatialBufferTypeEXT {
     pub const UNKNOWN: SpatialBufferTypeEXT = Self(0i32);
@@ -7161,7 +7161,7 @@ impl fmt::Debug for SpatialBufferTypeEXT {
 }
 #[doc = "See [XrSpatialPersistenceScopeEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialPersistenceScopeEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialPersistenceScopeEXT(i32);
 impl SpatialPersistenceScopeEXT {
     #[doc = "Provides the application with read-only access (i.e. application cannot modify the store associated with this scope) to spatial entities persisted and managed by the system. The application can: use the UUID in the persistence component for this scope to correlate entities across spatial contexts and device reboots."]
@@ -7187,7 +7187,7 @@ impl fmt::Debug for SpatialPersistenceScopeEXT {
 }
 #[doc = "See [XrSpatialPersistenceContextResultEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialPersistenceContextResultEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialPersistenceContextResultEXT(i32);
 impl SpatialPersistenceContextResultEXT {
     #[doc = "The persistence context operation was a success."]
@@ -7216,7 +7216,7 @@ impl fmt::Debug for SpatialPersistenceContextResultEXT {
 }
 #[doc = "See [XrSpatialPersistenceStateEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialPersistenceStateEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialPersistenceStateEXT(i32);
 impl SpatialPersistenceStateEXT {
     #[doc = "The persisted UUID has been successfully loaded from the storage."]
@@ -7242,7 +7242,7 @@ impl fmt::Debug for SpatialPersistenceStateEXT {
 }
 #[doc = "See [XrSpatialPlaneAlignmentEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialPlaneAlignmentEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialPlaneAlignmentEXT(i32);
 impl SpatialPlaneAlignmentEXT {
     #[doc = "The entity is horizontal and faces upward (e.g. floor)."]
@@ -7274,7 +7274,7 @@ impl fmt::Debug for SpatialPlaneAlignmentEXT {
 }
 #[doc = "See [XrSpatialPlaneSemanticLabelEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialPlaneSemanticLabelEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialPlaneSemanticLabelEXT(i32);
 impl SpatialPlaneSemanticLabelEXT {
     #[doc = "The runtime was unable to classify this entity."]
@@ -7309,7 +7309,7 @@ impl fmt::Debug for SpatialPlaneSemanticLabelEXT {
 }
 #[doc = "See [XrBodyJointHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BodyJointHTC(i32);
 impl BodyJointHTC {
     pub const PELVIS: BodyJointHTC = Self(0i32);
@@ -7381,7 +7381,7 @@ impl fmt::Debug for BodyJointHTC {
 }
 #[doc = "See [XrBodyJointSetHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointSetHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BodyJointSetHTC(i32);
 impl BodyJointSetHTC {
     pub const FULL: BodyJointSetHTC = Self(0i32);
@@ -7403,7 +7403,7 @@ impl fmt::Debug for BodyJointSetHTC {
 }
 #[doc = "See [XrBodyJointConfidenceHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointConfidenceHTC)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BodyJointConfidenceHTC(i32);
 impl BodyJointConfidenceHTC {
     pub const NONE: BodyJointConfidenceHTC = Self(0i32);
@@ -7429,7 +7429,7 @@ impl fmt::Debug for BodyJointConfidenceHTC {
 }
 #[doc = "See [XrSpatialAnchorConfidenceML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialAnchorConfidenceML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialAnchorConfidenceML(i32);
 impl SpatialAnchorConfidenceML {
     #[doc = "Low quality, this anchor can be expected to move significantly."]
@@ -7458,7 +7458,7 @@ impl fmt::Debug for SpatialAnchorConfidenceML {
 }
 #[doc = "See [XrWorldMeshBlockStatusML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrWorldMeshBlockStatusML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct WorldMeshBlockStatusML(i32);
 impl WorldMeshBlockStatusML {
     #[doc = "The mesh block has been created."]
@@ -7490,7 +7490,7 @@ impl fmt::Debug for WorldMeshBlockStatusML {
 }
 #[doc = "See [XrWorldMeshDetectorLodML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrWorldMeshDetectorLodML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct WorldMeshDetectorLodML(i32);
 impl WorldMeshDetectorLodML {
     #[doc = "Minimum Level of Detail (LOD) for the mesh."]
@@ -7519,7 +7519,7 @@ impl fmt::Debug for WorldMeshDetectorLodML {
 }
 #[doc = "See [XrWorldMeshBlockResultML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrWorldMeshBlockResultML)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct WorldMeshBlockResultML(i32);
 impl WorldMeshBlockResultML {
     #[doc = "Mesh request has succeeded."]
@@ -7551,7 +7551,7 @@ impl fmt::Debug for WorldMeshBlockResultML {
 }
 #[doc = "See [XrBodyJointBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct BodyJointBD(i32);
 impl BodyJointBD {
     pub const PELVIS: BodyJointBD = Self(0i32);
@@ -7619,7 +7619,7 @@ impl fmt::Debug for BodyJointBD {
 }
 #[doc = "Describes the set of body joints to track when creating an XrBodyTrackerBD. - see [XrBodyJointSetBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBodyJointSetBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct BodyJointSetBD(i32);
 impl BodyJointSetBD {
     #[doc = "Contains joints in XrBodyJointBD in the range XR_BODY_JOINT_PELVIS_BD through XR_BODY_JOINT_HEAD_BD inclusive, a total of XR_BODY_JOINT_WITHOUT_ARM_COUNT_BD joints."]
@@ -7645,7 +7645,7 @@ impl fmt::Debug for BodyJointSetBD {
 }
 #[doc = "See [XrAudioSampleRateBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrAudioSampleRateBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct AudioSampleRateBD(i32);
 impl AudioSampleRateBD {
     #[doc = "192000 Hz"]
@@ -7698,7 +7698,7 @@ impl fmt::Debug for AudioSampleRateBD {
 }
 #[doc = "See [XrAudioBufferChannelLayoutBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrAudioBufferChannelLayoutBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct AudioBufferChannelLayoutBD(i32);
 impl AudioBufferChannelLayoutBD {
     #[doc = "indicates that audio samples from all channels are stored in an interleaved layout, where successive frames contain one sample per channel (e.g. LRLRLR for stereo)"]
@@ -7724,7 +7724,7 @@ impl fmt::Debug for AudioBufferChannelLayoutBD {
 }
 #[doc = "See [XrSoundObstacleMaterialTypeBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundObstacleMaterialTypeBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SoundObstacleMaterialTypeBD(i32);
 impl SoundObstacleMaterialTypeBD {
     #[doc = "indicates that the material is acoustic tile"]
@@ -7834,7 +7834,7 @@ impl fmt::Debug for SoundObstacleMaterialTypeBD {
 }
 #[doc = "See [XrSoundObjectDistanceAttenuationTypeBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundObjectDistanceAttenuationTypeBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SoundObjectDistanceAttenuationTypeBD(i32);
 impl SoundObjectDistanceAttenuationTypeBD {
     #[doc = "Indicates that no attenuation is applied when source-listener distance varies."]
@@ -7866,7 +7866,7 @@ impl fmt::Debug for SoundObjectDistanceAttenuationTypeBD {
 }
 #[doc = "See [XrSoundFieldChannelMaskSurroundBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundFieldChannelMaskSurroundBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SoundFieldChannelMaskSurroundBD(i32);
 impl SoundFieldChannelMaskSurroundBD {
     #[doc = "Bitmask of ear-level front-left speaker"]
@@ -7985,7 +7985,7 @@ impl fmt::Debug for SoundFieldChannelMaskSurroundBD {
 }
 #[doc = "See [XrSoundFieldChannelMaskAmbixBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundFieldChannelMaskAmbixBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SoundFieldChannelMaskAmbixBD(i32);
 impl SoundFieldChannelMaskAmbixBD {
     #[doc = "Indicates 1st-order ambisonics in AmbiX format, which uses ACN (Ambisonic Channel Number) channel ordering and SN3D normalization"]
@@ -8026,7 +8026,7 @@ impl fmt::Debug for SoundFieldChannelMaskAmbixBD {
 }
 #[doc = "See [XrSoundFieldChannelMaskFumaBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundFieldChannelMaskFumaBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SoundFieldChannelMaskFumaBD(i32);
 impl SoundFieldChannelMaskFumaBD {
     #[doc = "Indicates the 1st-order ambisonic in FuMA format, which refers to Furse-Malham channel order and maxN normalization"]
@@ -8049,7 +8049,7 @@ impl fmt::Debug for SoundFieldChannelMaskFumaBD {
 }
 #[doc = "See [XrSenseDataProviderTypeBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSenseDataProviderTypeBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SenseDataProviderTypeBD(i32);
 impl SenseDataProviderTypeBD {
     #[doc = "Create arbitrary spatial anchors."]
@@ -8081,7 +8081,7 @@ impl fmt::Debug for SenseDataProviderTypeBD {
 }
 #[doc = "See [XrSemanticLabelBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSemanticLabelBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SemanticLabelBD(i32);
 impl SemanticLabelBD {
     #[doc = "Semantic label that the runtime does not know."]
@@ -8176,7 +8176,7 @@ impl fmt::Debug for SemanticLabelBD {
 }
 #[doc = "See [XrSpatialEntityComponentTypeBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialEntityComponentTypeBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialEntityComponentTypeBD(i32);
 impl SpatialEntityComponentTypeBD {
     #[doc = "The location including position and rotation. Corresponds to component data structure XrSpatialEntityComponentDataLocationBD."]
@@ -8217,7 +8217,7 @@ impl fmt::Debug for SpatialEntityComponentTypeBD {
 }
 #[doc = "See [XrSenseDataProviderStateBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSenseDataProviderStateBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SenseDataProviderStateBD(i32);
 impl SenseDataProviderStateBD {
     #[doc = "The state after the provider is successfully created, which means the provider is ready to start."]
@@ -8246,7 +8246,7 @@ impl fmt::Debug for SenseDataProviderStateBD {
 }
 #[doc = "See [XrPersistenceLocationBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPersistenceLocationBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PersistenceLocationBD(i32);
 impl PersistenceLocationBD {
     #[doc = "The persistence storage location is local to the device."]
@@ -8269,7 +8269,7 @@ impl fmt::Debug for PersistenceLocationBD {
 }
 #[doc = "See [XrSpatialMeshLodBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialMeshLodBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialMeshLodBD(i32);
 impl SpatialMeshLodBD {
     #[doc = "Coarse level for the mesh with less details."]
@@ -8298,7 +8298,7 @@ impl fmt::Debug for SpatialMeshLodBD {
 }
 #[doc = "See [XrPlaneOrientationBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneOrientationBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct PlaneOrientationBD(i32);
 impl PlaneOrientationBD {
     #[doc = "The detected plane is horizontal and faces upward (e.g. floor)."]
@@ -8330,7 +8330,7 @@ impl fmt::Debug for PlaneOrientationBD {
 }
 #[doc = "See [XrSpatialMarkerArucoDictEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialMarkerArucoDictEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialMarkerArucoDictEXT(i32);
 impl SpatialMarkerArucoDictEXT {
     #[doc = "4 by 4 pixel Aruco marker dictionary with 50 IDs."]
@@ -8398,7 +8398,7 @@ impl fmt::Debug for SpatialMarkerArucoDictEXT {
 }
 #[doc = "See [XrSpatialMarkerAprilTagDictEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialMarkerAprilTagDictEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialMarkerAprilTagDictEXT(i32);
 impl SpatialMarkerAprilTagDictEXT {
     #[doc = "4 by 4 bits, minimum Hamming distance between any two codes = 5, 30 codes."]
@@ -8430,7 +8430,7 @@ impl fmt::Debug for SpatialMarkerAprilTagDictEXT {
 }
 #[doc = "See [XrFacialSimulationModeBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFacialSimulationModeBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FacialSimulationModeBD(i32);
 impl FacialSimulationModeBD {
     #[doc = "When calling xrGetFacialSimulationDataBD, the output contains the XrFacialSimulationDataBD only."]
@@ -8462,7 +8462,7 @@ impl fmt::Debug for FacialSimulationModeBD {
 }
 #[doc = "See [XrFaceExpressionBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFaceExpressionBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FaceExpressionBD(i32);
 impl FaceExpressionBD {
     pub const BROW_DROP_L: FaceExpressionBD = Self(0i32);
@@ -8586,7 +8586,7 @@ impl fmt::Debug for FaceExpressionBD {
 }
 #[doc = "See [XrLipExpressionBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLipExpressionBD)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct LipExpressionBD(i32);
 impl LipExpressionBD {
     pub const PP: LipExpressionBD = Self(0i32);
@@ -8646,7 +8646,7 @@ impl fmt::Debug for LipExpressionBD {
 }
 #[doc = "See [XrSpatialObjectSemanticLabelANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialObjectSemanticLabelANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SpatialObjectSemanticLabelANDROID(i32);
 impl SpatialObjectSemanticLabelANDROID {
     #[doc = "The runtime was unable to classify this entity."]
@@ -8678,7 +8678,7 @@ impl fmt::Debug for SpatialObjectSemanticLabelANDROID {
 }
 #[doc = "See [XrEnvironmentRaycastHitStatusMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEnvironmentRaycastHitStatusMETA)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct EnvironmentRaycastHitStatusMETA(i32);
 impl EnvironmentRaycastHitStatusMETA {
     #[doc = "The intersection with the environment is found."]
@@ -8716,7 +8716,7 @@ impl fmt::Debug for EnvironmentRaycastHitStatusMETA {
 }
 #[doc = "See [XrHandGestureTypeQCOM](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandGestureTypeQCOM)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct HandGestureTypeQCOM(i32);
 impl HandGestureTypeQCOM {
     #[doc = "Indicates that no gesture can be detected."]
@@ -8748,7 +8748,7 @@ impl fmt::Debug for HandGestureTypeQCOM {
 }
 #[doc = "See [XrHandEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct HandEXT(i32);
 impl HandEXT {
     pub const LEFT: HandEXT = Self(1i32);
@@ -8772,7 +8772,7 @@ impl fmt::Debug for HandEXT {
 }
 #[doc = "See [XrHandJointEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandJointEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct HandJointEXT(i32);
 impl HandJointEXT {
     pub const PALM: HandJointEXT = Self(0i32);
@@ -8844,7 +8844,7 @@ impl fmt::Debug for HandJointEXT {
 }
 #[doc = "See [XrHandJointSetEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandJointSetEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct HandJointSetEXT(i32);
 impl HandJointSetEXT {
     pub const DEFAULT: HandJointSetEXT = Self(0i32);
@@ -8868,7 +8868,7 @@ impl fmt::Debug for HandJointSetEXT {
 }
 #[doc = "See [XrHandJointsMotionRangeEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandJointsMotionRangeEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct HandJointsMotionRangeEXT(i32);
 impl HandJointsMotionRangeEXT {
     pub const UNOBSTRUCTED: HandJointsMotionRangeEXT = Self(1i32);
@@ -8892,7 +8892,7 @@ impl fmt::Debug for HandJointsMotionRangeEXT {
 }
 #[doc = "See [XrHandTrackingDataSourceEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandTrackingDataSourceEXT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct HandTrackingDataSourceEXT(i32);
 impl HandTrackingDataSourceEXT {
     #[doc = "This data source value indicates individual fingers and joints are tracked from unobstructed data source such as optical hand tracking, data gloves, or motion capture devices."]
@@ -8918,7 +8918,7 @@ impl fmt::Debug for HandTrackingDataSourceEXT {
 }
 #[doc = "See [XrHandPoseTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandPoseTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct HandPoseTypeMSFT(i32);
 impl HandPoseTypeMSFT {
     pub const TRACKED: HandPoseTypeMSFT = Self(0i32);
@@ -8942,7 +8942,7 @@ impl fmt::Debug for HandPoseTypeMSFT {
 }
 #[doc = "See [XrSceneObjectTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneObjectTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SceneObjectTypeMSFT(i32);
 impl SceneObjectTypeMSFT {
     pub const UNCATEGORIZED: SceneObjectTypeMSFT = Self(-1i32);
@@ -8976,7 +8976,7 @@ impl fmt::Debug for SceneObjectTypeMSFT {
 }
 #[doc = "See [XrScenePlaneAlignmentTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrScenePlaneAlignmentTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct ScenePlaneAlignmentTypeMSFT(i32);
 impl ScenePlaneAlignmentTypeMSFT {
     pub const NON_ORTHOGONAL: ScenePlaneAlignmentTypeMSFT = Self(0i32);
@@ -9002,7 +9002,7 @@ impl fmt::Debug for ScenePlaneAlignmentTypeMSFT {
 }
 #[doc = "See [XrSceneComputeStateMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneComputeStateMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct SceneComputeStateMSFT(i32);
 impl SceneComputeStateMSFT {
     pub const NONE: SceneComputeStateMSFT = Self(0i32);
@@ -9030,7 +9030,7 @@ impl fmt::Debug for SceneComputeStateMSFT {
 }
 #[doc = "See [XrSceneComputeFeatureMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneComputeFeatureMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SceneComputeFeatureMSFT(i32);
 impl SceneComputeFeatureMSFT {
     pub const PLANE: SceneComputeFeatureMSFT = Self(1i32);
@@ -9062,7 +9062,7 @@ impl fmt::Debug for SceneComputeFeatureMSFT {
 }
 #[doc = "See [XrSceneComputeConsistencyMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneComputeConsistencyMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SceneComputeConsistencyMSFT(i32);
 impl SceneComputeConsistencyMSFT {
     pub const SNAPSHOT_COMPLETE: SceneComputeConsistencyMSFT = Self(1i32);
@@ -9088,7 +9088,7 @@ impl fmt::Debug for SceneComputeConsistencyMSFT {
 }
 #[doc = "See [XrSceneComponentTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneComponentTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SceneComponentTypeMSFT(i32);
 impl SceneComponentTypeMSFT {
     pub const INVALID: SceneComponentTypeMSFT = Self(-1i32);
@@ -9122,7 +9122,7 @@ impl fmt::Debug for SceneComponentTypeMSFT {
 }
 #[doc = "See [XrMeshComputeLodMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrMeshComputeLodMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct MeshComputeLodMSFT(i32);
 impl MeshComputeLodMSFT {
     pub const COARSE: MeshComputeLodMSFT = Self(1i32);
@@ -9150,7 +9150,7 @@ impl fmt::Debug for MeshComputeLodMSFT {
 }
 #[doc = "See [XrSceneMarkerTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneMarkerTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SceneMarkerTypeMSFT(i32);
 impl SceneMarkerTypeMSFT {
     pub const QR_CODE: SceneMarkerTypeMSFT = Self(1i32);
@@ -9172,7 +9172,7 @@ impl fmt::Debug for SceneMarkerTypeMSFT {
 }
 #[doc = "See [XrSceneMarkerQRCodeSymbolTypeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSceneMarkerQRCodeSymbolTypeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SceneMarkerQRCodeSymbolTypeMSFT(i32);
 impl SceneMarkerQRCodeSymbolTypeMSFT {
     pub const QR_CODE: SceneMarkerQRCodeSymbolTypeMSFT = Self(1i32);
@@ -9196,7 +9196,7 @@ impl fmt::Debug for SceneMarkerQRCodeSymbolTypeMSFT {
 }
 #[doc = "See [XrColorSpaceFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrColorSpaceFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct ColorSpaceFB(i32);
 impl ColorSpaceFB {
     pub const UNMANAGED: ColorSpaceFB = Self(0i32);
@@ -9232,7 +9232,7 @@ impl fmt::Debug for ColorSpaceFB {
 }
 #[doc = "See [XrFoveationLevelFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationLevelFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FoveationLevelFB(i32);
 impl FoveationLevelFB {
     #[doc = "No foveation"]
@@ -9264,7 +9264,7 @@ impl fmt::Debug for FoveationLevelFB {
 }
 #[doc = "See [XrFoveationDynamicFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationDynamicFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct FoveationDynamicFB(i32);
 impl FoveationDynamicFB {
     #[doc = "Static foveation at the maximum desired level"]
@@ -9290,7 +9290,7 @@ impl fmt::Debug for FoveationDynamicFB {
 }
 #[doc = "See [XrReprojectionModeMSFT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrReprojectionModeMSFT)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ReprojectionModeMSFT(i32);
 impl ReprojectionModeMSFT {
     pub const DEPTH: ReprojectionModeMSFT = Self(1i32);
@@ -9318,7 +9318,7 @@ impl fmt::Debug for ReprojectionModeMSFT {
 }
 #[doc = "See [XrHandForearmJointULTRALEAP](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandForearmJointULTRALEAP)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct HandForearmJointULTRALEAP(i32);
 impl HandForearmJointULTRALEAP {
     pub const PALM: HandForearmJointULTRALEAP = Self(0i32);
@@ -9392,7 +9392,7 @@ impl fmt::Debug for HandForearmJointULTRALEAP {
 }
 #[doc = "See [XrCompareOpFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrCompareOpFB)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq, Default)]
+#[derive(Copy, Clone, Eq, PartialEq, Default, Hash)]
 pub struct CompareOpFB(i32);
 impl CompareOpFB {
     #[doc = "Comparison is never true."]
@@ -9436,7 +9436,7 @@ impl fmt::Debug for CompareOpFB {
 }
 #[doc = "See [XrTrackableImageFormatANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackableImageFormatANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct TrackableImageFormatANDROID(i32);
 impl TrackableImageFormatANDROID {
     #[doc = "RGBA image format with 8 bits per channel color and transparency data."]
@@ -9459,7 +9459,7 @@ impl fmt::Debug for TrackableImageFormatANDROID {
 }
 #[doc = "See [XrTrackableImageTrackingModeANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTrackableImageTrackingModeANDROID)"]
 #[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 pub struct TrackableImageTrackingModeANDROID(i32);
 impl TrackableImageTrackingModeANDROID {
     #[doc = "This mode has the highest accuracy and allows low latency tracking of moving images. It has also has the highest power consumption."]
@@ -9485,19 +9485,19 @@ impl fmt::Debug for TrackableImageTrackingModeANDROID {
 }
 #[doc = "See [XrInstanceCreateFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrInstanceCreateFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct InstanceCreateFlags(u64);
 impl InstanceCreateFlags {}
 bitmask!(InstanceCreateFlags);
 #[doc = "See [XrSessionCreateFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSessionCreateFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SessionCreateFlags(u64);
 impl SessionCreateFlags {}
 bitmask!(SessionCreateFlags);
 #[doc = "See [XrSwapchainCreateFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSwapchainCreateFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SwapchainCreateFlags(u64);
 impl SwapchainCreateFlags {
     #[doc = "Content will be protected from CPU access"]
@@ -9508,7 +9508,7 @@ impl SwapchainCreateFlags {
 bitmask!(SwapchainCreateFlags);
 #[doc = "See [XrSwapchainUsageFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSwapchainUsageFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SwapchainUsageFlags(u64);
 impl SwapchainUsageFlags {
     #[doc = "Specifies that the image may: be a color rendering target."]
@@ -9531,7 +9531,7 @@ impl SwapchainUsageFlags {
 bitmask!(SwapchainUsageFlags);
 #[doc = "See [XrViewStateFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrViewStateFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ViewStateFlags(u64);
 impl ViewStateFlags {
     #[doc = "Indicates validity of all XrView orientations"]
@@ -9546,7 +9546,7 @@ impl ViewStateFlags {
 bitmask!(ViewStateFlags);
 #[doc = "See [XrCompositionLayerFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrCompositionLayerFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct CompositionLayerFlags(u64);
 impl CompositionLayerFlags {
     #[doc = "Enables chromatic aberration correction when not done by default. This flag has no effect on any known conformant runtime, and is officially deprecated in OpenXR 1.1."]
@@ -9561,7 +9561,7 @@ impl CompositionLayerFlags {
 bitmask!(CompositionLayerFlags);
 #[doc = "See [XrSpaceLocationFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpaceLocationFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpaceLocationFlags(u64);
 impl SpaceLocationFlags {
     #[doc = "Indicates that the orientation member contains valid data"]
@@ -9576,7 +9576,7 @@ impl SpaceLocationFlags {
 bitmask!(SpaceLocationFlags);
 #[doc = "See [XrSpaceVelocityFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpaceVelocityFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpaceVelocityFlags(u64);
 impl SpaceVelocityFlags {
     #[doc = "Indicates that the linearVelocity member contains valid data. Applications must: not read the linearVelocity field if this flag is unset."]
@@ -9587,7 +9587,7 @@ impl SpaceVelocityFlags {
 bitmask!(SpaceVelocityFlags);
 #[doc = "See [XrInputSourceLocalizedNameFlagBits](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrInputSourceLocalizedNameFlagBits)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct InputSourceLocalizedNameFlags(u64);
 impl InputSourceLocalizedNameFlags {
     #[doc = "Asks for the part of the string which indicates the top level user path the source represents"]
@@ -9600,19 +9600,19 @@ impl InputSourceLocalizedNameFlags {
 bitmask!(InputSourceLocalizedNameFlags);
 #[doc = "See [XrVulkanInstanceCreateFlagsKHR](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrVulkanInstanceCreateFlagsKHR)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct VulkanInstanceCreateFlagsKHR(u64);
 impl VulkanInstanceCreateFlagsKHR {}
 bitmask!(VulkanInstanceCreateFlagsKHR);
 #[doc = "See [XrVulkanDeviceCreateFlagsKHR](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrVulkanDeviceCreateFlagsKHR)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct VulkanDeviceCreateFlagsKHR(u64);
 impl VulkanDeviceCreateFlagsKHR {}
 bitmask!(VulkanDeviceCreateFlagsKHR);
 #[doc = "See [XrDebugUtilsMessageSeverityFlagsEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrDebugUtilsMessageSeverityFlagsEXT)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct DebugUtilsMessageSeverityFlagsEXT(u64);
 impl DebugUtilsMessageSeverityFlagsEXT {
     #[doc = "Most verbose output severity, typically used for debugging."]
@@ -9627,7 +9627,7 @@ impl DebugUtilsMessageSeverityFlagsEXT {
 bitmask!(DebugUtilsMessageSeverityFlagsEXT);
 #[doc = "See [XrDebugUtilsMessageTypeFlagsEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrDebugUtilsMessageTypeFlagsEXT)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct DebugUtilsMessageTypeFlagsEXT(u64);
 impl DebugUtilsMessageTypeFlagsEXT {
     #[doc = "Indicates this is a general message"]
@@ -9642,7 +9642,7 @@ impl DebugUtilsMessageTypeFlagsEXT {
 bitmask!(DebugUtilsMessageTypeFlagsEXT);
 #[doc = "See [XrFrameSynthesisInfoFlagsEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFrameSynthesisInfoFlagsEXT)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FrameSynthesisInfoFlagsEXT(u64);
 impl FrameSynthesisInfoFlagsEXT {
     #[doc = "2D motion vector will be used"]
@@ -9653,7 +9653,7 @@ impl FrameSynthesisInfoFlagsEXT {
 bitmask!(FrameSynthesisInfoFlagsEXT);
 #[doc = "See [XrOverlayMainSessionFlagsEXTX](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrOverlayMainSessionFlagsEXTX)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct OverlayMainSessionFlagsEXTX(u64);
 impl OverlayMainSessionFlagsEXTX {
     #[doc = "Indicates the main session enabled `XR_KHR_composition_layer_depth`"]
@@ -9662,13 +9662,13 @@ impl OverlayMainSessionFlagsEXTX {
 bitmask!(OverlayMainSessionFlagsEXTX);
 #[doc = "See [XrOverlaySessionCreateFlagsEXTX](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrOverlaySessionCreateFlagsEXTX)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct OverlaySessionCreateFlagsEXTX(u64);
 impl OverlaySessionCreateFlagsEXTX {}
 bitmask!(OverlaySessionCreateFlagsEXTX);
 #[doc = "See [XrAndroidSurfaceSwapchainFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrAndroidSurfaceSwapchainFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct AndroidSurfaceSwapchainFlagsFB(u64);
 impl AndroidSurfaceSwapchainFlagsFB {
     #[doc = "Create the underlying BufferQueue in synchronous mode"]
@@ -9679,7 +9679,7 @@ impl AndroidSurfaceSwapchainFlagsFB {
 bitmask!(AndroidSurfaceSwapchainFlagsFB);
 #[doc = "See [XrCompositionLayerImageLayoutFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrCompositionLayerImageLayoutFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct CompositionLayerImageLayoutFlagsFB(u64);
 impl CompositionLayerImageLayoutFlagsFB {
     #[doc = "The coordinate origin of the swapchain image must be considered to be flipped vertically."]
@@ -9688,7 +9688,7 @@ impl CompositionLayerImageLayoutFlagsFB {
 bitmask!(CompositionLayerImageLayoutFlagsFB);
 #[doc = "See [XrCompositionLayerSecureContentFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrCompositionLayerSecureContentFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct CompositionLayerSecureContentFlagsFB(u64);
 impl CompositionLayerSecureContentFlagsFB {
     #[doc = "Indicates the layer will only be visible inside the HMD, and not visible to external sources"]
@@ -9699,7 +9699,7 @@ impl CompositionLayerSecureContentFlagsFB {
 bitmask!(CompositionLayerSecureContentFlagsFB);
 #[doc = "See [XrSwapchainCreateFoveationFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSwapchainCreateFoveationFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SwapchainCreateFoveationFlagsFB(u64);
 impl SwapchainCreateFoveationFlagsFB {
     #[doc = "Explicitly create the swapchain with scaled bin foveation support. The application must ensure that the swapchain is using the OpenGL graphics API and that the QCOM_texture_foveated extension is supported and enabled."]
@@ -9710,19 +9710,19 @@ impl SwapchainCreateFoveationFlagsFB {
 bitmask!(SwapchainCreateFoveationFlagsFB);
 #[doc = "See [XrSwapchainStateFoveationFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSwapchainStateFoveationFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SwapchainStateFoveationFlagsFB(u64);
 impl SwapchainStateFoveationFlagsFB {}
 bitmask!(SwapchainStateFoveationFlagsFB);
 #[doc = "See [XrFoveationEyeTrackedProfileCreateFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationEyeTrackedProfileCreateFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FoveationEyeTrackedProfileCreateFlagsMETA(u64);
 impl FoveationEyeTrackedProfileCreateFlagsMETA {}
 bitmask!(FoveationEyeTrackedProfileCreateFlagsMETA);
 #[doc = "See [XrFoveationEyeTrackedStateFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationEyeTrackedStateFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FoveationEyeTrackedStateFlagsMETA(u64);
 impl FoveationEyeTrackedStateFlagsMETA {
     #[doc = "Indicates whether or not foveation data is valid. This can happen if the eye tracker is obscured, the camera has dirt, or eye lid is closed, etc."]
@@ -9731,7 +9731,7 @@ impl FoveationEyeTrackedStateFlagsMETA {
 bitmask!(FoveationEyeTrackedStateFlagsMETA);
 #[doc = "See [XrTriangleMeshFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrTriangleMeshFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct TriangleMeshFlagsFB(u64);
 impl TriangleMeshFlagsFB {
     #[doc = "The triangle mesh is mutable (can be modified after it is created)."]
@@ -9740,7 +9740,7 @@ impl TriangleMeshFlagsFB {
 bitmask!(TriangleMeshFlagsFB);
 #[doc = "See [XrPassthroughFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PassthroughFlagsFB(u64);
 impl PassthroughFlagsFB {
     #[doc = "The object (passthrough, layer) is running at creation."]
@@ -9751,7 +9751,7 @@ impl PassthroughFlagsFB {
 bitmask!(PassthroughFlagsFB);
 #[doc = "See [XrPassthroughStateChangedFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughStateChangedFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PassthroughStateChangedFlagsFB(u64);
 impl PassthroughStateChangedFlagsFB {
     #[doc = "Passthrough system requires reinitialization."]
@@ -9766,7 +9766,7 @@ impl PassthroughStateChangedFlagsFB {
 bitmask!(PassthroughStateChangedFlagsFB);
 #[doc = "See [XrPassthroughCapabilityFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughCapabilityFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PassthroughCapabilityFlagsFB(u64);
 impl PassthroughCapabilityFlagsFB {
     #[doc = "The system supports passthrough."]
@@ -9779,7 +9779,7 @@ impl PassthroughCapabilityFlagsFB {
 bitmask!(PassthroughCapabilityFlagsFB);
 #[doc = "See [XrSemanticLabelsSupportFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSemanticLabelsSupportFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SemanticLabelsSupportFlagsFB(u64);
 impl SemanticLabelsSupportFlagsFB {
     #[doc = "If set, and the runtime reports the extensionVersion as 2 or greater, the runtime may: return multiple semantic labels separated by a comma without spaces. Otherwise, the runtime must: return a single semantic label."]
@@ -9792,7 +9792,7 @@ impl SemanticLabelsSupportFlagsFB {
 bitmask!(SemanticLabelsSupportFlagsFB);
 #[doc = "See [XrHandTrackingAimFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrHandTrackingAimFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct HandTrackingAimFlagsFB(u64);
 impl HandTrackingAimFlagsFB {
     #[doc = "Aiming data is computed from additional sources beyond the hand data in the base structure"]
@@ -9817,7 +9817,7 @@ impl HandTrackingAimFlagsFB {
 bitmask!(HandTrackingAimFlagsFB);
 #[doc = "See [XrKeyboardTrackingFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrKeyboardTrackingFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct KeyboardTrackingFlagsFB(u64);
 impl KeyboardTrackingFlagsFB {
     #[doc = "indicates that the system has a physically tracked keyboard to report.  If not set then no other bits should be considered to be valid or meaningful.  If set either XR_KEYBOARD_TRACKING_LOCAL_BIT_FB or XR_KEYBOARD_TRACKING_REMOTE_BIT_FB must also be set."]
@@ -9832,7 +9832,7 @@ impl KeyboardTrackingFlagsFB {
 bitmask!(KeyboardTrackingFlagsFB);
 #[doc = "See [XrKeyboardTrackingQueryFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrKeyboardTrackingQueryFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct KeyboardTrackingQueryFlagsFB(u64);
 impl KeyboardTrackingQueryFlagsFB {
     #[doc = "indicates the query is for the physically tracked keyboard that is intended to be used in a local pairing with the System. Mutually exclusive with XR_KEYBOARD_TRACKING_QUERY_REMOTE_BIT_FB."]
@@ -9843,7 +9843,7 @@ impl KeyboardTrackingQueryFlagsFB {
 bitmask!(KeyboardTrackingQueryFlagsFB);
 #[doc = "See [XrCompositionLayerSpaceWarpInfoFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrCompositionLayerSpaceWarpInfoFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct CompositionLayerSpaceWarpInfoFlagsFB(u64);
 impl CompositionLayerSpaceWarpInfoFlagsFB {
     #[doc = "Skip current frame's space warp extrapolation"]
@@ -9852,7 +9852,7 @@ impl CompositionLayerSpaceWarpInfoFlagsFB {
 bitmask!(CompositionLayerSpaceWarpInfoFlagsFB);
 #[doc = "See [XrRenderModelFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrRenderModelFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct RenderModelFlagsFB(u64);
 impl RenderModelFlagsFB {
     #[doc = "Minimal level of support.  Can only contain a single mesh.  Can only contain a single texture.  Can not contain transparency.  Assumes unlit rendering.  Requires Extension KHR_texturebasisu."]
@@ -9863,7 +9863,7 @@ impl RenderModelFlagsFB {
 bitmask!(RenderModelFlagsFB);
 #[doc = "See [XrDigitalLensControlFlagsALMALENCE](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrDigitalLensControlFlagsALMALENCE)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct DigitalLensControlFlagsALMALENCE(u64);
 impl DigitalLensControlFlagsALMALENCE {
     #[doc = "disables Digital Lens processing of render textures"]
@@ -9872,7 +9872,7 @@ impl DigitalLensControlFlagsALMALENCE {
 bitmask!(DigitalLensControlFlagsALMALENCE);
 #[doc = "See [XrCompositionLayerSettingsFlagsFB](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrCompositionLayerSettingsFlagsFB)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct CompositionLayerSettingsFlagsFB(u64);
 impl CompositionLayerSettingsFlagsFB {
     #[doc = "Indicates compositor may: use layer texture supersampling."]
@@ -9889,7 +9889,7 @@ impl CompositionLayerSettingsFlagsFB {
 bitmask!(CompositionLayerSettingsFlagsFB);
 #[doc = "See [XrExternalCameraStatusFlagsOCULUS](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrExternalCameraStatusFlagsOCULUS)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ExternalCameraStatusFlagsOCULUS(u64);
 impl ExternalCameraStatusFlagsOCULUS {
     #[doc = "External camera is connected"]
@@ -9906,7 +9906,7 @@ impl ExternalCameraStatusFlagsOCULUS {
 bitmask!(ExternalCameraStatusFlagsOCULUS);
 #[doc = "See [XrPerformanceMetricsCounterFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerformanceMetricsCounterFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PerformanceMetricsCounterFlagsMETA(u64);
 impl PerformanceMetricsCounterFlagsMETA {
     #[doc = "Indicates any of the values in XrPerformanceMetricsCounterMETA is valid."]
@@ -9919,7 +9919,7 @@ impl PerformanceMetricsCounterFlagsMETA {
 bitmask!(PerformanceMetricsCounterFlagsMETA);
 #[doc = "See [XrPassthroughPreferenceFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPassthroughPreferenceFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PassthroughPreferenceFlagsMETA(u64);
 impl PassthroughPreferenceFlagsMETA {
     #[doc = "Indicates that the runtime recommends apps to default to a mixed reality experience with passthrough (if supported)."]
@@ -9928,7 +9928,7 @@ impl PassthroughPreferenceFlagsMETA {
 bitmask!(PassthroughPreferenceFlagsMETA);
 #[doc = "See [XrFoveationDynamicFlagsHTC](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFoveationDynamicFlagsHTC)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FoveationDynamicFlagsHTC(u64);
 impl FoveationDynamicFlagsHTC {
     #[doc = "Allow system to set periphery pixel density dynamically."]
@@ -9941,7 +9941,7 @@ impl FoveationDynamicFlagsHTC {
 bitmask!(FoveationDynamicFlagsHTC);
 #[doc = "See [XrPerformanceMetricsCounterFlagsANDROID](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPerformanceMetricsCounterFlagsANDROID)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PerformanceMetricsCounterFlagsANDROID(u64);
 impl PerformanceMetricsCounterFlagsANDROID {
     #[doc = "Indicates any of the values in XrPerformanceMetricsCounterANDROID is valid."]
@@ -9954,7 +9954,7 @@ impl PerformanceMetricsCounterFlagsANDROID {
 bitmask!(PerformanceMetricsCounterFlagsANDROID);
 #[doc = "See [XrFrameEndInfoFlagsML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFrameEndInfoFlagsML)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FrameEndInfoFlagsML(u64);
 impl FrameEndInfoFlagsML {
     #[doc = "Indicates that the content for this frame is protected and should not be recorded or captured outside the graphics system."]
@@ -9965,7 +9965,7 @@ impl FrameEndInfoFlagsML {
 bitmask!(FrameEndInfoFlagsML);
 #[doc = "See [XrGlobalDimmerFrameEndInfoFlagsML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrGlobalDimmerFrameEndInfoFlagsML)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct GlobalDimmerFrameEndInfoFlagsML(u64);
 impl GlobalDimmerFrameEndInfoFlagsML {
     #[doc = "Indicates that the global dimmer should: be enabled and controlled by dimmerValue."]
@@ -9974,7 +9974,7 @@ impl GlobalDimmerFrameEndInfoFlagsML {
 bitmask!(GlobalDimmerFrameEndInfoFlagsML);
 #[doc = "See [XrPlaneDetectorFlagsEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneDetectorFlagsEXT)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PlaneDetectorFlagsEXT(u64);
 impl PlaneDetectorFlagsEXT {
     #[doc = "populate the plane contour information"]
@@ -9983,7 +9983,7 @@ impl PlaneDetectorFlagsEXT {
 bitmask!(PlaneDetectorFlagsEXT);
 #[doc = "See [XrPlaneDetectionCapabilityFlagsEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrPlaneDetectionCapabilityFlagsEXT)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct PlaneDetectionCapabilityFlagsEXT(u64);
 impl PlaneDetectionCapabilityFlagsEXT {
     #[doc = "plane detection is supported"]
@@ -10004,7 +10004,7 @@ impl PlaneDetectionCapabilityFlagsEXT {
 bitmask!(PlaneDetectionCapabilityFlagsEXT);
 #[doc = "See [XrVirtualKeyboardInputStateFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrVirtualKeyboardInputStateFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct VirtualKeyboardInputStateFlagsMETA(u64);
 impl VirtualKeyboardInputStateFlagsMETA {
     #[doc = "If the input source is considered 'pressed' at all. Pinch for hands, Primary button for controllers."]
@@ -10013,7 +10013,7 @@ impl VirtualKeyboardInputStateFlagsMETA {
 bitmask!(VirtualKeyboardInputStateFlagsMETA);
 #[doc = "See [XrLocalizationMapErrorFlagsML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrLocalizationMapErrorFlagsML)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct LocalizationMapErrorFlagsML(u64);
 impl LocalizationMapErrorFlagsML {
     #[doc = "Localization failed for an unknown reason."]
@@ -10032,19 +10032,19 @@ impl LocalizationMapErrorFlagsML {
 bitmask!(LocalizationMapErrorFlagsML);
 #[doc = "See [XrEnvironmentDepthProviderCreateFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEnvironmentDepthProviderCreateFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct EnvironmentDepthProviderCreateFlagsMETA(u64);
 impl EnvironmentDepthProviderCreateFlagsMETA {}
 bitmask!(EnvironmentDepthProviderCreateFlagsMETA);
 #[doc = "See [XrEnvironmentDepthSwapchainCreateFlagsMETA](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrEnvironmentDepthSwapchainCreateFlagsMETA)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct EnvironmentDepthSwapchainCreateFlagsMETA(u64);
 impl EnvironmentDepthSwapchainCreateFlagsMETA {}
 bitmask!(EnvironmentDepthSwapchainCreateFlagsMETA);
 #[doc = "See [XrWorldMeshDetectorFlagsML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrWorldMeshDetectorFlagsML)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct WorldMeshDetectorFlagsML(u64);
 impl WorldMeshDetectorFlagsML {
     #[doc = "If set, will return a point cloud instead of a triangle mesh."]
@@ -10063,7 +10063,7 @@ impl WorldMeshDetectorFlagsML {
 bitmask!(WorldMeshDetectorFlagsML);
 #[doc = "See [XrSoundObstacleFlagsBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundObstacleFlagsBD)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SoundObstacleFlagsBD(u64);
 impl SoundObstacleFlagsBD {
     #[doc = "to indicate an update of enabled"]
@@ -10078,7 +10078,7 @@ impl SoundObstacleFlagsBD {
 bitmask!(SoundObstacleFlagsBD);
 #[doc = "See [XrSoundObjectFlagsBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundObjectFlagsBD)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SoundObjectFlagsBD(u64);
 impl SoundObjectFlagsBD {
     #[doc = "to indicate an update of enabled"]
@@ -10103,7 +10103,7 @@ impl SoundObjectFlagsBD {
 bitmask!(SoundObjectFlagsBD);
 #[doc = "See [XrSoundFieldFlagsBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSoundFieldFlagsBD)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SoundFieldFlagsBD(u64);
 impl SoundFieldFlagsBD {
     #[doc = "to indicate an update of enabled"]
@@ -10118,7 +10118,7 @@ impl SoundFieldFlagsBD {
 bitmask!(SoundFieldFlagsBD);
 #[doc = "See [XrFacialExpressionBlendShapePropertiesFlagsML](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrFacialExpressionBlendShapePropertiesFlagsML)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct FacialExpressionBlendShapePropertiesFlagsML(u64);
 impl FacialExpressionBlendShapePropertiesFlagsML {
     #[doc = "Indicates whether the blend shape is valid."]
@@ -10129,7 +10129,7 @@ impl FacialExpressionBlendShapePropertiesFlagsML {
 bitmask!(FacialExpressionBlendShapePropertiesFlagsML);
 #[doc = "See [XrSpatialMeshConfigFlagsBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialMeshConfigFlagsBD)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialMeshConfigFlagsBD(u64);
 impl SpatialMeshConfigFlagsBD {
     #[doc = "Detect and include semantic label component data in the spatial entity."]
@@ -10140,7 +10140,7 @@ impl SpatialMeshConfigFlagsBD {
 bitmask!(SpatialMeshConfigFlagsBD);
 #[doc = "See [XrBatteryStateDisplayStateFlagsEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrBatteryStateDisplayStateFlagsEXT)"]
 #[repr(transparent)]
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct BatteryStateDisplayStateFlagsEXT(u64);
 impl BatteryStateDisplayStateFlagsEXT {
     #[doc = "Indicates validity of batteryLevel"]
